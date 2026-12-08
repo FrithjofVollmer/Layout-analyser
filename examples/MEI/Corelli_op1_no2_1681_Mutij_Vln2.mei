@@ -1,0 +1,2041 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://music-encoding.org/schema/dev/mei-all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<?xml-model href="https://music-encoding.org/schema/dev/mei-all.rng" type="application/xml" schematypens="http://purl.oclc.org/dsdl/schematron"?>
+<mei xmlns="http://www.music-encoding.org/ns/mei" meiversion="6.0-dev">
+   <meiHead>
+      <fileDesc>
+         <titleStmt>
+            <title type="main">Arcangelo Corelli: Op. 1 Trio Sonata No. 2 e Minor</title>
+            <title type="subordinate">first print Rome: Giovanni Angelo Mutij [Muzi], 1681</title>
+            <title type="subordinate">Vln. 2 part</title>
+            <respStmt>
+               <persName role="composer">Arcangelo Corelli (1653–1713)</persName>
+               <persName role="encoder">Frithjof Boemcke-Vollmer</persName>
+            </respStmt>
+         </titleStmt>
+         <pubStmt>
+            <publisher>
+               <persName>Frithjof Boemcke-Vollmer</persName>
+            </publisher>
+            <date startdate="2026-12-06">encoded 2026/12</date>
+            <identifier type="URI">https://github.com/FrithjofVollmer/Corelli-Prints-and-Manuscripts</identifier>
+            <availability>
+               <useRestrict>Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0): <ref target="https://creativecommons.org/licenses/by-nc/4.0/">https://creativecommons.org/licenses/by-nc/4.0/</ref></useRestrict>
+            </availability>
+         </pubStmt>
+         <seriesStmt>
+            <title>Arcangelo Corelli Sonatas Opp. 1 &amp; 5: Historical Prints and Copies 1681-1750</title>
+            <seriesStmt>
+               <title>RP Instructive Music Notation in London and Rome, 1660–1750</title>
+               <title>Visiting Scholar project Frithjof Boemcke-Vollmer, Jan-Apr 2027 (archival material from Oxford-Bodleian, Rome-Accademia di S. Cecilia, London-British Library)</title>
+               <funder>
+                  <corpName role="funder" codedval="2008061-X" auth.uri="https://d-nb.info/gnd/2008061-X" auth="GND" xml:lang="de">Deutscher Akademischer Austauschdienst</corpName>
+                  <corpName role="funder" codedval="2008061-X" auth.uri="https://d-nb.info/gnd/2008061-X" auth="GND" xml:lang="en">German Academic Exchange Service</corpName>
+               </funder>
+            </seriesStmt>
+         </seriesStmt>
+      </fileDesc>
+      <encodingDesc xml:id="e75lcu7w">
+         <appInfo>
+            <application version="4.7.7">
+               <name>MuseScore Studio</name>
+               <p>Music notation software used for note input.</p>
+            </application>
+            <application version="1.4.2">
+               <name>mei-friend</name>
+               <p>Web-based MEI editor used for editing and rendering the encoding.</p>
+            </application>
+            <application version="2.1.337">
+               <name>Claude Code</name>
+               <p>AI coding assistant by Anthropic (model: Claude Opus 5.5), used under the encoder's direction for the alignment of xml:ids between related files, @corresp linking, consistency checks and batch edits. All content decisions were made and checked by the encoder.</p>
+            </application>
+         </appInfo>
+         <editorialDecl xml:id="el7zxnde">
+            <p xml:id="prdc4ubm">Mensuration: The sign C is additionally encoded as tempus="2" prolatio="2" on every staffDef/scoreDef that states it; without these attributes Verovio falls back to a default (perfect) mensuration and miscalculates durations.</p>
+            <p xml:id="pmt9st6f">Augmentation dots: Dotted values are encoded as written, i.e. @dur followed by &lt;dot form="aug"/&gt;, and additionally carry num="2" numbase="3" (performed value = 3/2 of the written value). Strictly speaking, this ratio is redundant in MEI; it is a workaround because Verovio (tested with version 6.4.1) ignores augmentation dots in mensural notation (both @dots and &lt;dot&gt;) when calculating durations. The workaround should be removed once Verovio evaluates augmentation dots in mensural notation.</p>
+            <p xml:id="p2k52qdz">Semibrevis rests in the closing Allegro (3/8 and 6/8): In Mutij's print, these rests are of the duration of three fusae (cf. the respective annotations). They are encoded with their written value (dur="semibrevis") and num="8" numbase="3", relative to the undotted semibrevis of eight fusae; this also applies to dotted semibrevis rests (the dot carries no durational meaning in Verovio, see above).</p>
+         </editorialDecl>
+         <projectDesc>
+            <p>Encoded within the research project "Instructive Music Notation in London and Rome, 1660–1750" (Frithjof Boemcke-Vollmer). Parts are transcribed from the source as printed or copied; synthetic scores combine the parts for study and analysis.</p>
+         </projectDesc>
+      </encodingDesc>
+      <workList>
+         <work>
+            <title>Trio Sonata Op. 1 No. 2 in e minor</title>
+            <respStmt>
+               <persName role="composer">Arcangelo Corelli (1653–1713)</persName>
+            </respStmt>
+            <key pname="e" mode="minor">e minor</key>
+         </work>
+      </workList>
+      <manifestationList>
+         <manifestation xml:id="mutij1681">
+            <identifier type="RISM_A_I" auth="RISM">C 3658</identifier>
+            <identifier type="RISM_ID" auth="RISM" auth.uri="https://opac.rism.info/id/rismid/rism990011043" codedval="rism990011043">https://opac.rism.info/id/rismid/rism990011043</identifier>
+            <titleStmt>
+               <title>[Arcangelo Corelli: Op. 1, first edition, parts]</title>
+            </titleStmt>
+            <pubStmt>
+               <publisher>
+                  <persName role="printer" auth="Dizionario Biografico degli Italiani" auth.uri="https://www.treccani.it/enciclopedia/giovanni-angelo-muzi_(Dizionario-Biografico)/">Giovanni Angelo Mutij [Muzi] (c. 1625–?)</persName>
+               </publisher>
+               <pubPlace>Rome</pubPlace>
+               <date isodate="1681">1681</date>
+            </pubStmt>
+            <physDesc>
+               <dimensions unit="cm">
+                  <height>23.7</height>
+                  <width>17.5</width>
+               </dimensions>
+            </physDesc>
+            <itemList>
+               <item xml:id="mutij1681_I-Bc">
+                  <physLoc>
+                     <repository>
+                        <corpName role="library">Museo internazionale e biblioteca della musica, Bologna</corpName>
+                        <identifier type="siglum" auth="RISM">I-Bc</identifier>
+                     </repository>
+                     <identifier type="shelfmark">[TODO: shelfmark]</identifier>
+                  </physLoc>
+                  <notesStmt>
+                     <annot>Encoded from the digital copy of this exemplar available on IMSLP: <ref target="https://imslp.org/wiki/Special:ImagefromIndex/280129/qror">https://imslp.org/wiki/Special:ImagefromIndex/280129/qror</ref></annot>
+                  </notesStmt>
+               </item>
+            </itemList>
+         </manifestation>
+      </manifestationList>
+   </meiHead>
+   <music>
+      <body>
+         <mdiv xml:id="bqi4yel">
+            <score xml:id="c1sn6amw">
+               <scoreDef xml:id="f1hz6yee">
+                  <pgHead xml:id="o18bco5w" func="first">
+                     <rend xml:id="p1h65zjj" halign="right" valign="top" fontsize="normal">Violino secondo</rend>
+                     <rend xml:id="r1yupawa" type="page_number" halign="right" fontsize="small">7</rend>
+                  </pgHead>
+                  <staffGrp xml:id="l1afw9t1">
+                     <staffGrp xml:id="m1ityn9o">
+                        <staffDef xml:id="nqc89l" n="1" lines="5" keysig="1s" mensur.sign="C" tempus="2" prolatio="2" notationtype="mensural.white">
+                           <label xml:id="wvtw0ah">
+                              <rend xml:id="x95owel" fontsize="x-large" fontweight="bold">S</rend>ONATA SECONDA.</label>
+                           <instrDef xml:id="a1df6s9w" midi.instrnum="40" />
+                           <clef xml:id="biztygn" shape="G" line="2" />
+                        </staffDef>
+                     </staffGrp>
+                  </staffGrp>
+               </scoreDef>
+               <section xml:id="s1">
+                  <annot xml:id="fu3gtl91" plist="#m1imjiu9 #m1ozw9t8">Mutij's print appears at the transition of white mensural notation to common (modern) music notation, hence combining elements of both. This leads to inconsistencies (see, e.g., the use of semibrevis rests of the duration of three fusae in the closing „Allegro“, the latter given in a 6/8 meter).</annot>
+                  <annot xml:id="fu3gtl9" plist="#wvtw0ah #m1imjiu9">"S" printed as initial next to the staff, "ONATA SECONDA" printed below first measure.</annot>
+                  <measure xml:id="m1imjiu9" n="1">
+                     <staff xml:id="m1s1" n="1">
+                        <layer xml:id="m1s1l1" n="1">
+                           <note xml:id="n1ka9422" dur="semiminima" oct="4" pname="g" />
+                           <note xml:id="n2fxm1" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="ne69exm" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="n46uhr6" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="tpohtt0" accid.ges="s" />
+                           </note>
+                           <note xml:id="nmd8nc7" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="vbb1n5t" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tempo xml:id="d1c7uim2" place="above" staff="1" tstamp="1">Grave</tempo>
+                  </measure>
+                  <measure xml:id="mh0eeaz" n="2">
+                     <staff xml:id="m2s1" n="1">
+                        <layer xml:id="m2s1l1" n="1">
+                           <note xml:id="n1ilv815" dur="semiminima" oct="3" pname="b" />
+                           <note xml:id="nqugz7u" dur="semiminima" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="nsqt2h0" dur="semiminima" oct="4" pname="e" />
+                           <note xml:id="n1szvvcq" dur="semiminima" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="tgknbd2" startid="#n1szvvcq" endid="#nsyyy5k" />
+                  </measure>
+                  <measure xml:id="m15vw1c1" n="3">
+                     <staff xml:id="m3s1" n="1">
+                        <layer xml:id="m3s1l1" n="1">
+                           <note xml:id="nsyyy5k" dur="semiminima" oct="4" pname="e" />
+                           <note xml:id="n8xdbiv" dur="semiminima" oct="4" pname="d">
+                              <accid xml:id="aazbxa" accid="s" />
+                           </note>
+                           <note xml:id="nwpvlit" dur="minima" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m5qkq6v" n="4">
+                     <staff xml:id="m4s1" n="1">
+                        <layer xml:id="m4s1l1" n="1">
+                           <note xml:id="n1wza7i" dur="minima" oct="4" pname="d">
+                              <accid xml:id="agb06ma" accid="s" />
+                           </note>
+                           <rest xml:id="rpwqjii" dur="minima" />
+                        </layer>
+                     </staff>
+                     <fermata xml:id="f1lulmnl" startid="#rpwqjii" />
+                  </measure>
+                  <measure xml:id="m53bqzw" n="5">
+                     <staff xml:id="m5s1" n="1">
+                        <layer xml:id="m5s1l1" n="1">
+                           <note xml:id="nb21wk5" dur="semiminima" oct="5" pname="d" />
+                           <note xml:id="n1osp15g" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1r4ksbx" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nkawprk" dur="semiminima" oct="5" pname="c" />
+                           <note xml:id="njeecgw" dur="semiminima" oct="5" pname="c" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="in3s38b" />
+                  <measure xml:id="m16cz0zd" n="6">
+                     <staff xml:id="m6s1" n="1">
+                        <layer xml:id="m6s1l1" n="1">
+                           <note xml:id="ncuuv2q" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="v1gynogp" accid.ges="s" />
+                           </note>
+                           <note xml:id="ns43hdr" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="x1dm3ecg" accid.ges="s" />
+                           </note>
+                           <note xml:id="n10v8whm" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1ux30te" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="ti3sda3" startid="#n1ux30te" endid="#n1npucry" />
+                  </measure>
+                  <measure xml:id="mxu32y1" n="7">
+                     <staff xml:id="m7s1" n="1">
+                        <layer xml:id="m7s1l1" n="1">
+                           <note xml:id="n1npucry" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n19r7ksx" dur="semiminima" oct="4" pname="a">
+                              <accid xml:id="auivu8a" accid="s" />
+                           </note>
+                           <note xml:id="n17pi06n" dur="minima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mzwt9j" n="8">
+                     <staff xml:id="m8s1" n="1">
+                        <layer xml:id="m8s1l1" n="1">
+                           <note xml:id="n1cw3uuq" dur="minima" oct="4" pname="a">
+                              <accid xml:id="a1274tgr" accid="s" />
+                           </note>
+                           <rest xml:id="rt79354" dur="semiminima" />
+                           <rest xml:id="rzvf2m8" dur="fusa" />
+                           <note xml:id="nuft570" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="g15d6oxb" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="molb9zz" n="9">
+                     <staff xml:id="m9s1" n="1">
+                        <layer xml:id="m9s1l1" n="1">
+                           <note xml:id="ntotfpr" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="nr7joww" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n1tus3c2" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n12h4arq" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="wz4vp65" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1wqmajc" dur="semiminima" oct="5" pname="g" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nzgu8f" dur="fusa" oct="5" pname="g">
+                              <accid xml:id="any4ofk" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s4099m2" startid="#ntotfpr" endid="#nr7joww" />
+                     <slur xml:id="s2rv885" startid="#n1tus3c2" endid="#n12h4arq" />
+                  </measure>
+                  <measure xml:id="m1ic7vqy" n="10">
+                     <staff xml:id="m10s1" n="1">
+                        <layer xml:id="m10s1l1" n="1">
+                           <note xml:id="nb79m7u" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n153busr" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="nohgynb" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n1dizy4n" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nculq06" dur="semiminima" oct="5" pname="f" num="2" numbase="3">
+                              <accid xml:id="spk2l50" accid.ges="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="nm46pcl" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="u1w2cklc" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="sa5gilj" startid="#nb79m7u" endid="#n153busr" />
+                     <slur xml:id="s1oab9rc" startid="#nohgynb" endid="#n1dizy4n" />
+                  </measure>
+                  <sb xml:id="x1ygh39p" />
+                  <measure xml:id="my5iz1b" n="11">
+                     <staff xml:id="m11s1" n="1">
+                        <layer xml:id="m11s1l1" n="1">
+                           <note xml:id="n1yhwc64" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1pyi596" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="ney1j59" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n9fqelr" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="n1ige5wr" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1aaedbq" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nih1xrs" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="ai7q006" accid="s" />
+                           </note>
+                           <note xml:id="n1gb8mu2" dur="semiminima" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s16155so" startid="#n1yhwc64" endid="#n1pyi596" />
+                     <slur xml:id="s13jzrs2" startid="#ney1j59" endid="#n9fqelr" />
+                     <tie xml:id="ts0zpuu" startid="#n1gb8mu2" endid="#nxzo0zf" />
+                  </measure>
+                  <measure xml:id="m187km5m" n="12">
+                     <staff xml:id="m12s1" n="1">
+                        <layer xml:id="m12s1l1" n="1">
+                           <note xml:id="nxzo0zf" dur="semiminima" oct="5" pname="g" />
+                           <note xml:id="nv2jweg" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="iiscce2" accid.ges="s" />
+                           </note>
+                           <note xml:id="n5epuga" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nzao1wj" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n15mn2t5" dur="semiminima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="tbix0k8" startid="#n15mn2t5" endid="#n1pejwod" />
+                  </measure>
+                  <measure xml:id="miytj51" n="13">
+                     <staff xml:id="m13s1" n="1">
+                        <layer xml:id="m13s1l1" n="1">
+                           <note xml:id="n1pejwod" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1mitsos" dur="semifusa" oct="5" pname="f">
+                              <accid xml:id="a1ao2yku" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1b3etk" dur="semifusa" oct="5" pname="e" />
+                           <note xml:id="ncw72fd" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a69vez1" accid="s" />
+                           </note>
+                           <note xml:id="n1xh05ck" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1ye5x8c" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="asldavy" accid="n" />
+                           </note>
+                           <note xml:id="nbs1l61" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n8l5e33" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a3hxq0u" accid="n" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="sgfiyoa" startid="#n1mitsos" endid="#n1b3etk" />
+                     <slur xml:id="spa8v6s" startid="#n1xh05ck" endid="#n1ye5x8c" />
+                     <slur xml:id="s13eaz66" startid="#nbs1l61" endid="#n8l5e33" />
+                  </measure>
+                  <annot plist="#asldavy #a3hxq0u">Mutij's natural signs resemble the shape of flat signs (historical "B durum" signs, here et seqq.).</annot>
+                  <measure xml:id="m1h591w4" n="14">
+                     <staff xml:id="m14s1" n="1">
+                        <layer xml:id="m14s1l1" n="1">
+                           <note xml:id="n19ndnwq" dur="semiminima" oct="5" pname="c" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n2j599q" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="ayvkjqb" accid="s" />
+                           </note>
+                           <note xml:id="n1o8za50" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1giq0im" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a1ql2uww" accid="n" />
+                           </note>
+                           <note xml:id="nba9crn" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nd1esfr" dur="fusa" oct="4" pname="a" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="svadqtu" startid="#n1o8za50" endid="#n1giq0im" />
+                     <slur xml:id="szlns3z" startid="#nba9crn" endid="#nd1esfr" />
+                  </measure>
+                  <sb xml:id="i1romntm" />
+                  <measure xml:id="mmjuu4w" n="15">
+                     <staff xml:id="m15s1" n="1">
+                        <layer xml:id="m15s1l1" n="1">
+                           <note xml:id="nodvoec" dur="semiminima" oct="4" pname="g">
+                              <accid xml:id="a4pm3r7" accid="s" />
+                           </note>
+                           <rest xml:id="r1kbtohc" dur="semiminima" />
+                           <rest xml:id="r1eez2c6" dur="fusa" />
+                           <note xml:id="nn52zcn" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nfrsncd" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="a1s3qdcv" accid="n" />
+                           </note>
+                           <note xml:id="n1ejz93r" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1y2n86m" startid="#nfrsncd" endid="#n1ejz93r" />
+                  </measure>
+                  <measure xml:id="mtqshau" n="16">
+                     <staff xml:id="m16s1" n="1">
+                        <layer xml:id="m16s1l1" n="1">
+                           <note xml:id="n8mfeim" dur="fusa" oct="5" pname="d" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n1ju90ey" dur="semifusa" oct="5" pname="c" />
+                           <note xml:id="nyxgnrc" dur="fusa" oct="4" pname="b" stem.dir="down" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n1y3mi22" dur="semifusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1iwpyxn" dur="semiminima" oct="4" pname="a" />
+                           <rest xml:id="r1214rmg" dur="semiminima" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1e5mnjh" startid="#n8mfeim" endid="#n1ju90ey" />
+                  </measure>
+                  <measure xml:id="mtb4eaf" n="17">
+                     <staff xml:id="m17s1" n="1">
+                        <layer xml:id="m17s1l1" n="1">
+                           <rest xml:id="r1o6fe" dur="fusa" />
+                           <note xml:id="n1pz15tp" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1l9yp6f" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n1ev6pbv" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1p67tel" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="a1xag9jr" accid="n" />
+                           </note>
+                           <note xml:id="n11nbigr" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="ay1n45k" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1hegfhp" startid="#n1l9yp6f" endid="#n1ev6pbv" />
+                  </measure>
+                  <measure xml:id="mqfm2aw" n="18">
+                     <staff xml:id="m18s1" n="1">
+                        <layer xml:id="m18s1l1" n="1">
+                           <note xml:id="n1bfxeop" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1y0orz" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1ig797d" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nmlkkgp" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1e2k8ce" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="ndtn4zy" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1eiav2f" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="nseu9u7" dur="fusa" oct="4" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sxm5oqz" startid="#n1ig797d" endid="#nmlkkgp" />
+                     <slur xml:id="s1piuanh" startid="#n1e2k8ce" endid="#ndtn4zy" />
+                     <slur xml:id="su5zjb7" startid="#n1eiav2f" endid="#nseu9u7" />
+                  </measure>
+                  <measure xml:id="m14vp67m" right="dbl" n="19">
+                     <staff xml:id="m19s1" n="1">
+                        <layer xml:id="m19s1l1" n="1">
+                           <note xml:id="ng86oca" dur="minima" oct="4" pname="f">
+                              <accid xml:id="x6ll4rn" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1qz8axf" dur="minima" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="z1xo6l8m" />
+                  <scoreDef xml:id="a1l0uim7" mensur.sign="C" tempus="2" prolatio="2" />
+                  <measure xml:id="mo5trdo" n="20">
+                     <staff xml:id="m20s1" n="1">
+                        <layer xml:id="m20s1l1" n="1">
+                           <rest xml:id="r191bmk1" dur="semibrevis" />
+                        </layer>
+                     </staff>
+                     <tempo xml:id="p191bmk1" place="below" staff="1" tstamp="1">Vivace</tempo>
+                  </measure>
+                  <measure xml:id="m1hpow20" n="21">
+                     <staff xml:id="m21s1" n="1">
+                        <layer xml:id="m21s1l1" n="1">
+                           <rest xml:id="r2ktgq5" dur="minima" />
+                           <rest xml:id="ru2tdx8" dur="semiminima" />
+                           <note xml:id="n9mjl3n" dur="semiminima" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1tk3mg3" startid="#n9mjl3n" endid="#no6iup" />
+                  </measure>
+                  <measure xml:id="m1wmko23" n="22">
+                     <staff xml:id="m22s1" n="1">
+                        <layer xml:id="m22s1l1" n="1">
+                           <note xml:id="no6iup" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n703ye9" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nwuu9up" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nhbe11q" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="vnjt5t7" accid.ges="s" />
+                           </note>
+                           <note xml:id="nl2eanc" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1u0pmop" dur="semiminima" oct="5" pname="a" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="tg9id7n" startid="#n1u0pmop" endid="#n13bcohq" />
+                  </measure>
+                  <measure xml:id="m1ko07mr" n="23">
+                     <staff xml:id="m23s1" n="1">
+                        <layer xml:id="m23s1l1" n="1">
+                           <note xml:id="n13bcohq" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nsouk3k" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n5405mj" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="niv0l3m" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1v7u7sw" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1r0v06" dur="semiminima" oct="5" pname="d" />
+                           <note xml:id="nmbcgn8" dur="semiminima" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="tilckit" startid="#nmbcgn8" endid="#nz1goqx" />
+                  </measure>
+                  <measure xml:id="mr0xrug" n="24">
+                     <staff xml:id="m24s1" n="1">
+                        <layer xml:id="m24s1l1" n="1">
+                           <note xml:id="nz1goqx" dur="semiminima" oct="5" pname="g" />
+                           <note xml:id="n1w63nm2" dur="minima" oct="5" pname="f">
+                              <accid xml:id="fm34ciq" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1stfhom" dur="semiminima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="tn8ku2g" startid="#n1stfhom" endid="#nk1bhyx" />
+                  </measure>
+                  <measure xml:id="mrk7u13" n="25">
+                     <staff xml:id="m25s1" n="1">
+                        <layer xml:id="m25s1l1" n="1">
+                           <note xml:id="nk1bhyx" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1h8897q" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a3r9rs0" accid="s" />
+                           </note>
+                           <note xml:id="nc8bc4" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1tw407y" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="noez2xp" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="z9dxz0" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1ygeqj2" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="my90jtz" n="26">
+                     <staff xml:id="m26s1" n="1">
+                        <layer xml:id="m26s1l1" n="1">
+                           <note xml:id="n17h8wdx" dur="semiminima" oct="5" pname="a" />
+                           <note xml:id="n1geusbr" dur="semiminima" oct="6" pname="c" />
+                           <note xml:id="nelmcvy" dur="minima" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="pe5oy7s" />
+                  <measure xml:id="mj8sef9" n="27">
+                     <staff xml:id="m27s1" n="1">
+                        <layer xml:id="m27s1l1" n="1">
+                           <note xml:id="n12peagc" dur="semiminima" oct="5" pname="g" />
+                           <note xml:id="njjcu45" dur="minima" oct="5" pname="e" />
+                           <note xml:id="ni68v6l" dur="semiminima" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m14h58zl" n="28">
+                     <staff xml:id="m28s1" n="1">
+                        <layer xml:id="m28s1l1" n="1">
+                           <note xml:id="nis38vm" dur="minima" oct="5" pname="c">
+                              <accid xml:id="a1whjr2n" accid="s" />
+                           </note>
+                           <note xml:id="n1wrklai" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <rest xml:id="rz02vmd" dur="semiminima" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="ms0crm9" n="29">
+                     <staff xml:id="m29s1" n="1">
+                        <layer xml:id="m29s1l1" n="1">
+                           <note xml:id="nrxe783" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n58gt7" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nw0tx4j" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1xpy0yz" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="i1c73sy1" accid.ges="s" />
+                           </note>
+                           <note xml:id="n9t3y62" dur="semiminima" oct="5" pname="g" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nudpu7x" dur="fusa" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sls3hej" startid="#nrxe783" endid="#n58gt7" />
+                     <slur xml:id="sk70lqh" startid="#nw0tx4j" endid="#n1xpy0yz" />
+                  </measure>
+                  <measure xml:id="mdkosr1" n="30">
+                     <staff xml:id="m30s1" n="1">
+                        <layer xml:id="m30s1l1" n="1">
+                           <note xml:id="n189qom1" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n1it6iv8" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nhawib3" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a1onh5v8" accid="s" />
+                           </note>
+                           <note xml:id="n1s042ed" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1oqgzyd" dur="semiminima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t9fq15e" startid="#n1oqgzyd" endid="#n10fkd1u" />
+                  </measure>
+                  <measure xml:id="m10z01wm" n="31">
+                     <staff xml:id="m31s1" n="1">
+                        <layer xml:id="m31s1l1" n="1">
+                           <note xml:id="n10fkd1u" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n54qqae" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a3tr480" accid="s" />
+                           </note>
+                           <note xml:id="ngzpiao" dur="semiminima" oct="5" pname="e" />
+                           <rest xml:id="rvusmsa" dur="semiminima" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1r0fjg" n="32">
+                     <staff xml:id="m32s1" n="1">
+                        <layer xml:id="m32s1l1" n="1">
+                           <note xml:id="nml31t5" dur="minima" oct="5" pname="f">
+                              <accid xml:id="hzoo6nq" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1ydlpnq" dur="minima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m46i4fz" n="33">
+                     <staff xml:id="m33s1" n="1">
+                        <layer xml:id="m33s1l1" n="1">
+                           <note xml:id="nzuvtfe" dur="minima" oct="5" pname="d" />
+                           <note xml:id="nsfc98y" dur="semiminima" oct="5" pname="c" />
+                           <note xml:id="nuqhlts" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1ev7sj8" n="34">
+                     <staff xml:id="m34s1" n="1">
+                        <layer xml:id="m34s1l1" n="1">
+                           <note xml:id="noqdjyc" dur="minima" oct="4" pname="a" />
+                           <note xml:id="ngsuns3" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="nhya5ez" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nhv0ecm" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="n1q0my9u" dur="fusa" oct="4" pname="g" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="noms1ux" />
+                  <measure xml:id="m1kat9w9" n="35">
+                     <staff xml:id="m35s1" n="1">
+                        <layer xml:id="m35s1l1" n="1">
+                           <note xml:id="n10ms55l" dur="semiminima" oct="4" pname="a" />
+                           <note xml:id="n4o5g9u" dur="semiminima" oct="5" pname="d" />
+                           <rest xml:id="r1s699fl" dur="semiminima" />
+                           <note xml:id="n1do85jv" dur="semiminima" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m17wgfvw" n="36">
+                     <staff xml:id="m36s1" n="1">
+                        <layer xml:id="m36s1l1" n="1">
+                           <rest xml:id="rbqsntf" dur="semiminima" />
+                           <note xml:id="n4ww6ii" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="qg2gtoj" accid.ges="s" />
+                           </note>
+                           <note xml:id="nsjiint" dur="semiminima" oct="5" pname="g" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n1o0ruju" dur="fusa" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m81w5ns" n="37">
+                     <staff xml:id="m37s1" n="1">
+                        <layer xml:id="m37s1l1" n="1">
+                           <note xml:id="np849j3" dur="minima" oct="5" pname="a" />
+                           <note xml:id="noe0gy2" dur="minima" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mievxw7" n="38">
+                     <staff xml:id="m38s1" n="1">
+                        <layer xml:id="m38s1l1" n="1">
+                           <note xml:id="nvtuih9" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="s1vbof9v" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1bh8ssa" dur="minima" oct="5" pname="b" />
+                           <note xml:id="n11mxxnv" dur="semiminima" oct="5" pname="a">
+                              <accid xml:id="apfun49" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1vh1yuy" n="39">
+                     <staff xml:id="m39s1" n="1">
+                        <layer xml:id="m39s1l1" n="1">
+                           <note xml:id="nt9offe" dur="semiminima" oct="5" pname="b" />
+                           <rest xml:id="r18dukik" dur="semiminima" />
+                           <note xml:id="npl93m5" dur="minima" oct="5" pname="c">
+                              <accid xml:id="a1ekk0fc" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1w6lhpd" n="40">
+                     <staff xml:id="m40s1" n="1">
+                        <layer xml:id="m40s1l1" n="1">
+                           <note xml:id="n1v93u5z" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n50oupg" dur="minima" oct="4" pname="a">
+                              <accid xml:id="a1usibgn" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mvbuxlu" n="41">
+                     <staff xml:id="m41s1" n="1">
+                        <layer xml:id="m41s1l1" n="1">
+                           <note xml:id="nldngmf" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="l15f0t3w" accid.ges="s" />
+                           </note>
+                           <rest xml:id="r181hi86" dur="semiminima" />
+                           <note xml:id="nc32b6j" dur="semiminima" oct="5" pname="g" stem.dir="down" />
+                           <note xml:id="nbm3cc9" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="p9mqxq3" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <trill xml:id="t2t3o0b" startid="#nc32b6j" />
+                  </measure>
+                  <measure xml:id="m19w1xun" n="42">
+                     <staff xml:id="m42s1" n="1">
+                        <layer xml:id="m42s1l1" n="1">
+                           <rest xml:id="r12fn0yb" dur="minima" />
+                           <note xml:id="n1on2wrl" dur="semiminima" oct="5" pname="f" stem.dir="down">
+                              <accid xml:id="e8p5wc0" accid.ges="s" />
+                           </note>
+                           <note xml:id="nll6myf" dur="semiminima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <trill xml:id="tknuhri" startid="#n1on2wrl" />
+                  </measure>
+                  <sb xml:id="h12pk4ia" />
+                  <measure xml:id="m1t7csv0" n="43">
+                     <staff xml:id="m43s1" n="1">
+                        <layer xml:id="m43s1l1" n="1">
+                           <rest xml:id="r1cnpmph" dur="minima" />
+                           <note xml:id="naeqrgv" dur="semiminima" oct="5" pname="e" stem.dir="down" />
+                           <note xml:id="nu3oseh" dur="fusa" oct="5" pname="d" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nuhgspb" dur="semifusa" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                     <trill xml:id="tnlkz2s" startid="#naeqrgv" />
+                  </measure>
+                  <measure xml:id="m1gjttgd" n="44">
+                     <staff xml:id="m44s1" n="1">
+                        <layer xml:id="m44s1l1" n="1">
+                           <note xml:id="n1b2zqdr" dur="minima" oct="5" pname="c">
+                              <accid xml:id="aqo4rxk" accid="s" />
+                           </note>
+                           <note xml:id="n1hbyjie" dur="semiminima" oct="4" pname="b" stem.dir="down" />
+                           <rest xml:id="r1qka9vt" dur="semiminima" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1kjt76i" n="45">
+                     <staff xml:id="m45s1" n="1">
+                        <layer xml:id="m45s1l1" n="1">
+                           <note xml:id="nocvgwh" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nnreucp" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n1hs8zxs" dur="fusa" oct="5" pname="a" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nrs6cai" dur="semifusa" oct="5" pname="g" />
+                           <note xml:id="n17fmz3w" dur="minima" oct="5" pname="f">
+                              <accid xml:id="d3bgtm7" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="sjcuni2" startid="#nocvgwh" endid="#nnreucp" />
+                     <trill xml:id="tw91ujp" startid="#n1hs8zxs" />
+                  </measure>
+                  <measure xml:id="m1038tx8" n="46">
+                     <staff xml:id="m46s1" n="1">
+                        <layer xml:id="m46s1l1" n="1">
+                           <note xml:id="nxtbh5p" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="syg9cjy" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1up9hh6" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nbshbuw" dur="fusa" oct="5" pname="g" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="npv4siu" dur="semifusa" oct="5" pname="f">
+                              <accid xml:id="wwaypwk" accid.ges="s" />
+                           </note>
+                           <note xml:id="n12dhekc" dur="minima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1tc59jo" startid="#nxtbh5p" endid="#n1up9hh6" />
+                     <trill xml:id="tp3n84v" startid="#nbshbuw" />
+                  </measure>
+                  <measure xml:id="ms50ct9" n="47">
+                     <staff xml:id="m47s1" n="1">
+                        <layer xml:id="m47s1l1" n="1">
+                           <note xml:id="nph9ev" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1226ygs" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1b0x2em" dur="fusa" oct="5" pname="f" num="2" numbase="3">
+                              <accid xml:id="owrql4x" accid.ges="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="n1wcg75s" dur="semifusa" oct="5" pname="e" />
+                           <note xml:id="ngqh3nc" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a1715euo" accid="s" />
+                           </note>
+                           <note xml:id="n1rmt555" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nrulplr" dur="fusa" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nctjawx" dur="semifusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1yvg1pf" startid="#nph9ev" endid="#n1226ygs" />
+                     <trill xml:id="t2y2klm" startid="#n1b0x2em" />
+                  </measure>
+                  <measure xml:id="m1d2zj3a" n="48">
+                     <staff xml:id="m48s1" n="1">
+                        <layer xml:id="m48s1l1" n="1">
+                           <note xml:id="n1r9epfw" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="nnttjil" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a1vyexq4" accid="s" />
+                           </note>
+                           <note xml:id="n1xexi71" dur="semiminima" oct="5" pname="e" />
+                           <rest xml:id="r1f0kjyp" dur="semiminima" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="n1v0yjd8" />
+                  <measure xml:id="m1ne8btq" n="49">
+                     <staff xml:id="m49s1" n="1">
+                        <layer xml:id="m49s1l1" n="1">
+                           <note xml:id="n1d1i0kc" dur="minima" oct="4" pname="f">
+                              <accid xml:id="a1qpycpo" accid.ges="s" />
+                           </note>
+                           <note xml:id="n18scjq6" dur="minima" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1527hce" n="50">
+                     <staff xml:id="m50s1" n="1">
+                        <layer xml:id="m50s1l1" n="1">
+                           <note xml:id="n1ah7o7r" dur="minima" oct="4" pname="d">
+                              <accid xml:id="ayy6qgo" accid="s" />
+                           </note>
+                           <note xml:id="n14euwto" dur="fusa" oct="4" pname="e" />
+                           <note xml:id="n1kvvv7m" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="n19r4bja" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="s1uh93k5" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1aepvhs" dur="fusa" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1aq8f4s" n="51">
+                     <staff xml:id="m51s1" n="1">
+                        <layer xml:id="m51s1l1" n="1">
+                           <note xml:id="n110g12g" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="gh9tdwk" accid.ges="s" />
+                           </note>
+                           <rest xml:id="rspx1xk" dur="semiminima" />
+                           <note xml:id="n17o1xv9" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n4nff00" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n860uld" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="lqkr3sz" accid.ges="s" />
+                           </note>
+                           <note xml:id="n17ugsaa" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mkxztcd" n="52">
+                     <staff xml:id="m52s1" n="1">
+                        <layer xml:id="m52s1l1" n="1">
+                           <note xml:id="nuzh64a" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="arxqjl7" accid="s" />
+                           </note>
+                           <note xml:id="nrqdakw" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1rc9763" dur="minima" oct="5" pname="e" />
+                           <note xml:id="n15b7bvj" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="ac3apxp" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1cxjbbf" n="53">
+                     <staff xml:id="m53s1" n="1">
+                        <layer xml:id="m53s1l1" n="1">
+                           <note xml:id="n1xwt35j" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nlelwrm" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a15hlzu0" accid="n" />
+                           </note>
+                           <note xml:id="n1ves9hn" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="nihzwux" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1xbkdqz" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="n94w5bx" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="w1fjyr8n" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <dir xml:id="xedubi6" place="below" startid="#n94w5bx">
+                        <rend xml:id="ydmetq9" fontstyle="normal">V. S. volti subito</rend>
+                     </dir>
+                  </measure>
+                  <measure xml:id="mb2851o" n="54">
+                     <staff xml:id="m54s1" n="1">
+                        <layer xml:id="m54s1l1" n="1">
+                           <note xml:id="n1ymmdub" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="aiimuw5" accid="s" />
+                           </note>
+                           <note xml:id="nwrth7n" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1mxcbla" dur="minima" oct="5" pname="e" />
+                           <note xml:id="n19s5f8g" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a4pw48k" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mjxil3y" right="dbl" n="55">
+                     <staff xml:id="m55s1" n="1">
+                        <layer xml:id="m55s1l1" n="1">
+                           <note xml:id="n7rihjb" dur="semibrevis" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <pb xml:id="d1w7x7d" />
+                  <scoreDef xml:id="e1rh4ykg" meter.count="3" meter.unit="4" />
+                  <annot xml:id="q8q86ud" plist="#e1rh4ykg #exgb3dc">Meter indication of different type, a probably (erroneous) later change.</annot>
+                  <measure xml:id="m12v7eui" n="56">
+                     <staff xml:id="m56s1" n="1">
+                        <layer xml:id="m56s1l1" n="1">
+                           <rest xml:id="rs6v4sg" dur="semiminima" />
+                           <note xml:id="n1f43qzi" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="nurk1lj" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a1o7pv8f" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tempo xml:id="d1kbi68l" place="below" staff="1" tstamp="1">adagio.</tempo>
+                  </measure>
+                  <measure xml:id="m1br3emw" n="57">
+                     <staff xml:id="m57s1" n="1">
+                        <layer xml:id="m57s1l1" n="1">
+                           <note xml:id="n4nhgyk" dur="minima" oct="5" pname="e" />
+                           <note xml:id="n1e3asqt" dur="semiminima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m16ymz8c" n="58">
+                     <staff xml:id="m58s1" n="1">
+                        <layer xml:id="m58s1l1" n="1">
+                           <note xml:id="n1iciokv" dur="semiminima" oct="5" pname="f" num="2" numbase="3">
+                              <accid xml:id="w1yofr2r" accid.ges="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="n1izq0a5" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n8700p2" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="z5djp07" accid.ges="s" />
+                           </note>
+                           <note xml:id="n12p3fsv" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mxdqt4i" n="59">
+                     <staff xml:id="m59s1" n="1">
+                        <layer xml:id="m59s1l1" n="1">
+                           <note xml:id="n1s57des" dur="minima" oct="5" pname="d" num="2" numbase="3">
+                              <accid xml:id="a1w5lidb" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1h0b8zk" n="60">
+                     <staff xml:id="m60s1" n="1">
+                        <layer xml:id="m60s1l1" n="1">
+                           <note xml:id="n1y58xhg" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nrbfa68" dur="semiminima" oct="4" pname="a" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="muv38it" n="61">
+                     <staff xml:id="m61s1" n="1">
+                        <layer xml:id="m61s1l1" n="1">
+                           <note xml:id="n1l120ww" dur="minima" oct="4" pname="g" />
+                           <note xml:id="ne9x9br" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="oe9lk8v" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tie xml:id="t19ujnhi" startid="#ne9x9br" endid="#n133wsjj" />
+                  </measure>
+                  <measure xml:id="mk5e944" n="62">
+                     <staff xml:id="m62s1" n="1">
+                        <layer xml:id="m62s1l1" n="1">
+                           <note xml:id="n133wsjj" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="cl2yrwx" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1b18f3t" dur="minima" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mc4663r" n="63">
+                     <staff xml:id="m63s1" n="1">
+                        <layer xml:id="m63s1l1" n="1">
+                           <note xml:id="nnqodl0" dur="semiminima" oct="4" pname="d">
+                              <accid xml:id="al8a5ht" accid="s" />
+                           </note>
+                           <note xml:id="n1ldmjms" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="sv9ko9r" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1x5tnqb" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="u13lpaze" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="vv8e4cz" />
+                  <measure xml:id="m147c0wv" n="64">
+                     <staff xml:id="m64s1" n="1">
+                        <layer xml:id="m64s1l1" n="1">
+                           <note xml:id="n1mqxg06" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nmmfeod" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mojhogw" n="65">
+                     <staff xml:id="m65s1" n="1">
+                        <layer xml:id="m65s1l1" n="1">
+                           <note xml:id="n1rla2ds" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n8bbjwc" dur="semiminima" oct="4" pname="a">
+                              <accid xml:id="a1cbm3ym" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1v7dsz" startid="#n8bbjwc" endid="#n1ia5cdo" />
+                  </measure>
+                  <measure xml:id="m1cbaytl" n="66">
+                     <staff xml:id="m66s1" n="1">
+                        <layer xml:id="m66s1l1" n="1">
+                           <note xml:id="n1ia5cdo" dur="semiminima" oct="4" pname="a">
+                              <accid xml:id="k14xb0wz" accid.ges="s" />
+                           </note>
+                           <note xml:id="n181uszz" dur="minima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mfj2olf" n="67">
+                     <staff xml:id="m67s1" n="1">
+                        <layer xml:id="m67s1l1" n="1">
+                           <note xml:id="noaoxxv" dur="semiminima" oct="4" pname="a">
+                              <accid xml:id="a1ex6wn6" accid="s" />
+                           </note>
+                           <note xml:id="nt2gmw2" dur="minima" oct="5" pname="f">
+                              <accid xml:id="aa03x47" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tie xml:id="ttyb2nx" startid="#nt2gmw2" endid="#n13byjam" />
+                  </measure>
+                  <measure xml:id="mulvd9j" n="68">
+                     <staff xml:id="m68s1" n="1">
+                        <layer xml:id="m68s1l1" n="1">
+                           <note xml:id="n13byjam" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="o1ql4bng" accid.ges="s" />
+                           </note>
+                           <note xml:id="nt6pt6a" dur="minima" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t82eqz6" startid="#nt6pt6a" endid="#nzf0ue8" />
+                  </measure>
+                  <measure xml:id="mwkrcd1" n="69">
+                     <staff xml:id="m69s1" n="1">
+                        <layer xml:id="m69s1l1" n="1">
+                           <note xml:id="nzf0ue8" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n5a588x" dur="minima" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1o6bna7" startid="#n5a588x" endid="#n1oqad5c" />
+                  </measure>
+                  <measure xml:id="mza9bbw" n="70">
+                     <staff xml:id="m70s1" n="1">
+                        <layer xml:id="m70s1l1" n="1">
+                           <note xml:id="n1oqad5c" dur="semiminima" oct="5" pname="d" />
+                           <note xml:id="n5uwf2z" dur="minima" oct="5" pname="c">
+                              <accid xml:id="a1j26kpk" accid="n" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <tie xml:id="tuy0o4f" startid="#n5uwf2z" endid="#nvbysgv" />
+                  </measure>
+                  <measure xml:id="m1bfti5j" n="71">
+                     <staff xml:id="m71s1" n="1">
+                        <layer xml:id="m71s1l1" n="1">
+                           <note xml:id="nvbysgv" dur="semiminima" oct="5" pname="c" />
+                           <note xml:id="n1cxzr69" dur="minima" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1sqlllg" startid="#n1cxzr69" endid="#n18snud2" />
+                  </measure>
+                  <measure xml:id="m2i3dno" n="72">
+                     <staff xml:id="m72s1" n="1">
+                        <layer xml:id="m72s1l1" n="1">
+                           <note xml:id="n18snud2" dur="semiminima" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n18li5et" dur="semiminima" oct="4" pname="b" stem.dir="down" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n7yorcg" dur="fusa" oct="4" pname="a">
+                              <accid xml:id="a1x9f32w" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="x1bk10nu" />
+                  <measure xml:id="muvmjsj" n="73">
+                     <staff xml:id="m73s1" n="1">
+                        <layer xml:id="m73s1l1" n="1">
+                           <note xml:id="n1fx1xls" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n14bpxo" dur="semiminima" oct="5" pname="d">
+                              <accid xml:id="a18qyhvp" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1wyf3km" n="74">
+                     <staff xml:id="m74s1" n="1">
+                        <layer xml:id="m74s1l1" n="1">
+                           <note xml:id="n12dg81m" dur="minima" oct="5" pname="e" />
+                           <note xml:id="n15g8taa" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="zzdobkm" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1047qd7" n="75">
+                     <staff xml:id="m75s1" n="1">
+                        <layer xml:id="m75s1l1" n="1">
+                           <note xml:id="nz9r6or" dur="minima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n114ol5f" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mp6zvih" n="76">
+                     <staff xml:id="m76s1" n="1">
+                        <layer xml:id="m76s1l1" n="1">
+                           <note xml:id="n1hhyiqr" dur="minima" oct="5" pname="c" />
+                           <note xml:id="n1vvllng" dur="semiminima" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mrluozn" n="77">
+                     <staff xml:id="m77s1" n="1">
+                        <layer xml:id="m77s1l1" n="1">
+                           <note xml:id="n4qmras" dur="minima" oct="4" pname="g" />
+                           <note xml:id="njung8a" dur="semiminima" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m18v66xb" n="78">
+                     <staff xml:id="m78s1" n="1">
+                        <layer xml:id="m78s1l1" n="1">
+                           <note xml:id="n1nqqriq" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="np78eu8" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="njdyrhg" dur="minima" oct="5" pname="f">
+                              <accid xml:id="bu6c9sh" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mttj64k" n="79">
+                     <staff xml:id="m79s1" n="1">
+                        <layer xml:id="m79s1l1" n="1">
+                           <note xml:id="n1g2ghv1" dur="minima" oct="5" pname="e" />
+                           <note xml:id="nmb2d7t" dur="semiminima" oct="4" pname="a" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m288u9e" n="80">
+                     <staff xml:id="m80s1" n="1">
+                        <layer xml:id="m80s1l1" n="1">
+                           <note xml:id="n1u760te" dur="minima" oct="4" pname="f">
+                              <accid xml:id="bgy2tc5" accid.ges="s" />
+                           </note>
+                           <note xml:id="nzon48z" dur="semiminima" oct="4" pname="g" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1j40ski" n="81">
+                     <staff xml:id="m81s1" n="1">
+                        <layer xml:id="m81s1l1" n="1">
+                           <note xml:id="n1k7lbyr" dur="minima" oct="4" pname="e" />
+                           <note xml:id="n1d48nty" dur="semiminima" oct="4" pname="f">
+                              <accid xml:id="qxn00rw" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="rcnz0lq" />
+                  <scoreDef xml:id="s2etl2e" meter.count="3" meter.unit="2" meter.visible="false" />
+                  <measure xml:id="m16wk9az" n="82">
+                     <staff xml:id="m82s1" n="1">
+                        <layer xml:id="m82s1l1" n="1">
+                           <note xml:id="nvf3j97" dur="minima" oct="4" pname="d">
+                              <accid xml:id="aomrpxq" accid="s" />
+                           </note>
+                           <note xml:id="nki9wqf" dur="minima" oct="4" pname="e" />
+                           <note xml:id="n1b62dni" dur="semiminima" oct="4" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n29hyix" dur="fusa" oct="4" pname="d">
+                              <accid xml:id="a1jo9xnl" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <annot xml:id="lo09a3o" plist="#m16wk9az">Hemiolic grouping (3 × 2 within 2 × 3), no meter change printed by Mutij.</annot>
+                  <scoreDef xml:id="n17drugy" meter.count="3" meter.unit="4" meter.visible="false" />
+                  <measure xml:id="mrf9wqh" right="dbl" n="83">
+                     <staff xml:id="m83s1" n="1">
+                        <layer xml:id="m83s1l1" n="1">
+                           <note xml:id="n15are23" dur="minima" oct="4" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <annot xml:id="bptvgop" plist="#mrf9wqh">Next to the bar, 2/3 of the system are left blank before system break.</annot>
+                  <sb xml:id="dm7snav" />
+                  <scoreDef xml:id="exgb3dc" meter.count="3" meter.unit="8" />
+                  <measure xml:id="m1ozw9t8" n="84">
+                     <staff xml:id="m84s1" n="1">
+                        <layer xml:id="m84s1l1" n="1">
+                           <multiRest xml:id="x5xeg5q22" num="4" />
+                           <space xml:id="p35apwv23" dots="1" dur="2" />
+                        </layer>
+                     </staff>
+                     <tempo xml:id="t1fdp2g1" place="below" staff="1" tstamp="1">Allegro</tempo>
+                  </measure>
+                  <annot xml:id="h12a5tke" plist="#x5xeg5q22 #x5xeg5q223 #x5xeg5q224">Multi-rest numbers are of a different type, probably a later change; referring to semibrevis rests (in this case, each comprising three fusas or eights).</annot>
+                  <measure xml:id="m4l3lke" n="86">
+                     <staff xml:id="m86s1" n="1">
+                        <layer xml:id="m86s1l1" n="1">
+                           <rest xml:id="r1ef8vuk" dur="fusa" />
+                           <rest xml:id="r12lh2ga" dur="fusa" />
+                           <note xml:id="niydy5j" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="j1dcvnjr" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <annot xml:id="k1hptrsi" plist="#mjtkp2">Printed in 6/8 from here on, although no meter change indicated. Multi-measure rest numbers, being later additions, still refer to semibrevis rests in 3/8 meter.</annot>
+                  <scoreDef xml:id="m1q29lkv" meter.count="6" meter.unit="8" meter.visible="false" />
+                  <measure xml:id="mjtkp2" n="87">
+                     <staff xml:id="m87s1" n="1">
+                        <layer xml:id="m87s1l1" n="1">
+                           <note xml:id="ndm3mjc" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1p9w443" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a12ryy6b" accid="s" />
+                           </note>
+                           <note xml:id="nt0j7bm" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n6gbk05" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="egs3f10" accid.ges="s" />
+                           </note>
+                           <note xml:id="nf6gdne" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nwir6ql" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sw0xhk5" startid="#ndm3mjc" endid="#n1p9w443" curvedir="above" />
+                     <slur xml:id="s19walcb" startid="#n6gbk05" endid="#nf6gdne" curvedir="above" />
+                  </measure>
+                  <measure xml:id="m5yt74h" n="88">
+                     <staff xml:id="m88s1" n="1">
+                        <layer xml:id="m88s1l1" n="1">
+                           <note xml:id="nzrqqdg" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n18l8r9r" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a7t81w" accid="s" />
+                           </note>
+                           <note xml:id="n1m2ln5u" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n8f87aq" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1kkg45" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a19aidp6" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s19l3am8" startid="#nzrqqdg" endid="#n18l8r9r" />
+                  </measure>
+                  <measure xml:id="m19gm1lo" n="89">
+                     <staff xml:id="m89s1" n="1">
+                        <layer xml:id="m89s1l1" n="1">
+                           <note xml:id="n1yn03yc" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="ne1vkgw" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1ad0q7e" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n120yvcn" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a19axwpo" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="s1ity6e5" />
+                  <measure xml:id="m10hrfmx" n="90">
+                     <staff xml:id="m90s1" n="1">
+                        <layer xml:id="m90s1l1" n="1">
+                           <note xml:id="na0pkzm" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="net7hig" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1pyo3q4" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n15r4i4h" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a1imh5g9" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mteu1kr" n="91">
+                     <staff xml:id="m91s1" n="1">
+                        <layer xml:id="m91s1l1" n="1">
+                           <note xml:id="n1edvcw1" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n1ddtt1b" dur="semiminima" oct="5" pname="f" num="2" numbase="3">
+                              <accid xml:id="w13r06lq" accid.ges="s" />
+                           </note>
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="msyv72m" n="92">
+                     <staff xml:id="m92s1" n="1">
+                        <layer xml:id="m92s1l1" n="1">
+                           <rest xml:id="r1lctvu1" dur="semiminima" />
+                           <note xml:id="nr6jmrn" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1yim84" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="neu143w" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nx5g5k6" dur="fusa" oct="5" pname="c" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sbfcujv" startid="#n1yim84" endid="#neu143w" />
+                  </measure>
+                  <measure xml:id="m11nbryq" n="93">
+                     <staff xml:id="m93s1" n="1">
+                        <layer xml:id="m93s1l1" n="1">
+                           <note xml:id="n9vc3yu" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="ndhbr65" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="n1fnyfxn" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1lyupsr" dur="semiminima" oct="5" pname="c">
+                              <accid xml:id="a1mjlp16" accid="s" />
+                           </note>
+                           <note xml:id="nz02i23" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a1nvfbo1" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s13xjqlk" startid="#n9vc3yu" endid="#ndhbr65" />
+                  </measure>
+                  <measure xml:id="mrgbwpq" n="94">
+                     <staff xml:id="m94s1" n="1">
+                        <layer xml:id="m94s1l1" n="1">
+                           <note xml:id="n18wdt4i" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nqzx8qj" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="u1x2y6az" accid.ges="s" />
+                           </note>
+                           <note xml:id="nnwu7ev" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n15qb4y6" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="x195n5rm" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1mal92e" dur="fusa" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s18ri8gy" startid="#n18wdt4i" endid="#nqzx8qj" />
+                  </measure>
+                  <sb xml:id="aqn3jdg" />
+                  <measure xml:id="m1njuewb" n="95">
+                     <staff xml:id="m95s1" n="1">
+                        <layer xml:id="m95s1l1" n="1">
+                           <note xml:id="n1x34g6k" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="n1rs304d" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1ajg35q" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n12jhmja" dur="fusa" oct="4" pname="e" />
+                           <note xml:id="np11cp6" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="r1metws3" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1x25iuu" dur="fusa" oct="4" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1sgiy6n" startid="#n12jhmja" endid="#np11cp6" />
+                  </measure>
+                  <measure xml:id="mtdp5kh" n="96">
+                     <staff xml:id="m96s1" n="1">
+                        <layer xml:id="m96s1l1" n="1">
+                           <note xml:id="n1wxdyni" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="g1m89xgx" accid.ges="s" />
+                           </note>
+                           <note xml:id="n10uf0lj" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="ndu9g8" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="nek80ub" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="nyles3l" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="l1e967jy" accid.ges="s" />
+                           </note>
+                           <note xml:id="nroe3me" dur="fusa" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1nor4bi" startid="#n1wxdyni" endid="#n10uf0lj" />
+                     <slur xml:id="sbzn8o7" startid="#nek80ub" endid="#nyles3l" />
+                  </measure>
+                  <measure xml:id="m1a331xd" n="97">
+                     <staff xml:id="m97s1" n="1">
+                        <layer xml:id="m97s1l1" n="1">
+                           <note xml:id="n1smsnsp" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nvloihe" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a105kwj1" accid="s" />
+                           </note>
+                           <note xml:id="n1rp145n" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nnv2mts" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="f1j9t86h" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1r3goba" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1gvqr1e" startid="#n1rp145n" endid="#nnv2mts" />
+                  </measure>
+                  <measure xml:id="mxku0t2" n="98">
+                     <staff xml:id="m98s1" n="1">
+                        <layer xml:id="m98s1l1" n="1">
+                           <note xml:id="nvubzhs" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1cakq4x" dur="fusa" oct="4" pname="a">
+                              <accid xml:id="akwrvh2" accid="s" />
+                           </note>
+                           <note xml:id="n1rezr9f" dur="semiminima" oct="4" pname="b" stem.dir="up" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1xnf0jm" n="99">
+                     <staff xml:id="m99s1" n="1">
+                        <layer xml:id="m99s1l1" n="1">
+                           <note xml:id="n1vuyucg" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1yk3eh4" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="aqafyto" accid="s" />
+                           </note>
+                           <note xml:id="n52usjc" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1k3p3vn" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1vtcwft" n="100">
+                     <staff xml:id="m100s1" n="1">
+                        <layer xml:id="m100s1l1" n="1">
+                           <note xml:id="n15y9a0w" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1bf0h1n" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a15p35us" accid="s" />
+                           </note>
+                           <note xml:id="n12s2i8d" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n13gmxd4" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="ahhulhb" accid="n" />
+                           </note>
+                           <note xml:id="n121483q" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1r2mpdp" startid="#n12s2i8d" endid="#n13gmxd4" />
+                  </measure>
+                  <sb xml:id="gjc9y9y" />
+                  <measure xml:id="m1l899gx" n="101">
+                     <staff xml:id="m101s1" n="1">
+                        <layer xml:id="m101s1l1" n="1">
+                           <note xml:id="n1gk439a" dur="semiminima" oct="5" pname="c" num="2" numbase="3">
+                              <accid xml:id="a8ymz14" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="nlg9o0t" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1kw8sdw" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="apvs4l0" accid="n" />
+                           </note>
+                           <note xml:id="n1lsffic" dur="fusa" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s3kidz3" startid="#nlg9o0t" endid="#n1kw8sdw" />
+                  </measure>
+                  <measure xml:id="m1fowxnp" n="102">
+                     <staff xml:id="m102s1" n="1">
+                        <layer xml:id="m102s1l1" n="1">
+                           <note xml:id="n1hxsvhn" dur="semiminima" oct="4" pname="b" stem.dir="down" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="ngljbbb" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="nqsu9vr" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nxfz36v" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="svdnjvk" startid="#ngljbbb" endid="#nqsu9vr" />
+                  </measure>
+                  <measure xml:id="m12lcitr" n="103">
+                     <staff xml:id="m103s1" n="1">
+                        <layer xml:id="m103s1l1" n="1">
+                           <note xml:id="n55gzjs" dur="semiminima" oct="4" pname="a" />
+                           <note xml:id="n1u17h8s" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="nsj9v3r" dur="semiminima" oct="4" pname="g" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mw3z558" n="104">
+                     <staff xml:id="m104s1" n="1">
+                        <layer xml:id="m104s1l1" n="1">
+                           <multiRest xml:id="x5xeg5q223" num="3" />
+                           <space xml:id="p35apwv233" dots="1" dur="2" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1tz3xeg" n="105">
+                     <staff xml:id="m105s1" n="1">
+                        <layer xml:id="m105s1l1" n="1">
+                           <rest xml:id="r1c9ds13" dur="fusa" />
+                           <rest xml:id="r1lxgdu5" dur="fusa" />
+                           <note xml:id="n1qnknwi" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="c13dqked" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m14b5khh" right="invis" metcon="false" n="106">
+                     <staff xml:id="m106s1" n="1">
+                        <layer xml:id="m106s1l1" n="1">
+                           <note xml:id="n1dyssf7" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="nsruovc" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="ayphp80" accid="s" />
+                           </note>
+                           <note xml:id="n1t87p7g" dur="fusa" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="skmm50v" startid="#n1dyssf7" endid="#nsruovc" curvedir="above" />
+                  </measure>
+                  <sb xml:id="y1rxk6n0" />
+                  <measure xml:id="lr7buv9" metcon="false">
+                     <staff xml:id="s12vuati" n="1">
+                        <layer xml:id="t1rrujc8" n="1">
+                           <note xml:id="n28ylhz" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a1do9nki" accid="s" />
+                           </note>
+                           <note xml:id="ne0a11q" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n106v6kk" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1y3qq7a" startid="#n28ylhz" endid="#ne0a11q" />
+                  </measure>
+                  <measure xml:id="mfmdtbp" n="107">
+                     <staff xml:id="m107s1" n="1">
+                        <layer xml:id="m107s1l1" n="1">
+                           <note xml:id="n14c2jd3" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1w3uhnk" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a1elvew4" accid="s" />
+                           </note>
+                           <note xml:id="n11qv1ed" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1uup7o7" dur="semiminima" oct="5" pname="f" num="2" numbase="3">
+                              <accid xml:id="p11t2r6a" accid.ges="s" />
+                           </note>
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="swthpjo" startid="#n14c2jd3" endid="#n1w3uhnk" />
+                     <tie xml:id="ts6mrbe" startid="#n1uup7o7" endid="#n1j2bpi0" />
+                  </measure>
+                  <measure xml:id="m169li5m" n="108">
+                     <staff xml:id="m108s1" n="1">
+                        <layer xml:id="m108s1l1" n="1">
+                           <note xml:id="n1j2bpi0" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="e1lmbdr" accid.ges="s" />
+                           </note>
+                           <note xml:id="n13j3ilf" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1xuxvr0" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="an9u54k" accid="s" />
+                           </note>
+                           <note xml:id="n1v4odgt" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1co3o71" startid="#n1v4odgt" endid="#n1fe2rkt" />
+                  </measure>
+                  <measure xml:id="mn5i2h9" n="109">
+                     <staff xml:id="m109s1" n="1">
+                        <layer xml:id="m109s1l1" n="1">
+                           <note xml:id="n1fe2rkt" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n93rba3" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1oyqmbg" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a1grhjlz" accid="s" />
+                           </note>
+                           <note xml:id="n1c9l8x9" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n3yo58w" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="bs0ue1e" accid.ges="s" />
+                           </note>
+                           <note xml:id="nx7p9ni" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s9y19yn" startid="#n1c9l8x9" endid="#n3yo58w" />
+                  </measure>
+                  <measure xml:id="mj5t2db" n="110">
+                     <staff xml:id="m110s1" n="1">
+                        <layer xml:id="m110s1l1" n="1">
+                           <note xml:id="n1k7xph5" dur="semiminima" oct="5" pname="c" num="2" numbase="3">
+                              <accid xml:id="a1wzpl1b" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="nwt5hom" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="sgblt2n" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1h8rvl6" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="u1t8qqgd" accid.ges="s" />
+                           </note>
+                           <note xml:id="n7lbigz" dur="fusa" oct="5" pname="e" />
+                        </layer>
+                     </staff>
+                     <tie xml:id="t1dfa6vu" startid="#n1k7xph5" endid="#nwt5hom" />
+                  </measure>
+                  <pb xml:id="xkxa0ve" />
+                  <measure xml:id="m1taq8ik" n="111">
+                     <staff xml:id="m111s1" n="1">
+                        <layer xml:id="m111s1l1" n="1">
+                           <note xml:id="n14x0cbu" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="af8vnxi" accid="s" />
+                           </note>
+                           <note xml:id="n1nvmrr0" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="nwjlpa6" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n5alnq7" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1fxvypl" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="aztx4pv" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="sefwtcp" startid="#n14x0cbu" endid="#n1nvmrr0" />
+                  </measure>
+                  <measure xml:id="mszh9zp" n="112">
+                     <staff xml:id="m112s1" n="1">
+                        <layer xml:id="m112s1l1" n="1">
+                           <note xml:id="n135n7rr" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n15f6fi6" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="n1ey3zup" dur="fusa" oct="4" pname="a" />
+                           <note xml:id="n1q5xyf0" dur="fusa" oct="4" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s120glq9" startid="#n15f6fi6" endid="#n1ey3zup" />
+                  </measure>
+                  <measure xml:id="m1gwczhb" n="113">
+                     <staff xml:id="m113s1" n="1">
+                        <layer xml:id="m113s1l1" n="1">
+                           <note xml:id="n1ftwzpx" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="t1cqpmki" accid.ges="s" />
+                           </note>
+                           <note xml:id="n19koalb" dur="fusa" oct="4" pname="g" />
+                           <note xml:id="nrb5qru" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="wi762q9" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1s2jqyy" dur="fusa" oct="4" pname="e" />
+                           <note xml:id="nup7dzb" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="z5z3cg7" accid.ges="s" />
+                           </note>
+                           <note xml:id="nd1bhnt" dur="fusa" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s131icax" startid="#n1ftwzpx" endid="#n19koalb" />
+                     <slur xml:id="so6es99" startid="#n1s2jqyy" endid="#nup7dzb" />
+                  </measure>
+                  <measure xml:id="mtm8ubh" n="114">
+                     <staff xml:id="m114s1" n="1">
+                        <layer xml:id="m114s1l1" n="1">
+                           <note xml:id="nf9ib2v" dur="semiminima" oct="4" pname="d" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="nz0bp15" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1n070k" n="115">
+                     <staff xml:id="m115s1" n="1">
+                        <layer xml:id="m115s1l1" n="1">
+                           <note xml:id="ng5pyja" dur="semiminima" oct="5" pname="d" num="2" numbase="3">
+                              <accid xml:id="athmz6z" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="n1ap8ukv" dur="semiminima" oct="5" pname="e" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                     <dynam xml:id="d1cxlq4d" label="p" tstamp="6">
+                        <rend xml:id="gtc0924" fontstyle="normal">piano</rend>
+                     </dynam>
+                  </measure>
+                  <measure xml:id="m1ct8n59" right="invis" metcon="false" n="116">
+                     <staff xml:id="m116s1" n="1">
+                        <layer xml:id="m116s1l1" n="1">
+                           <note xml:id="n1hkk4vn" dur="semiminima" oct="5" pname="d" num="2" numbase="3">
+                              <accid xml:id="af5ny3y" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="wz3xb8b" />
+                  <measure xml:id="wvav6q2" metcon="false">
+                     <staff xml:id="f4uot41" n="1">
+                        <layer xml:id="g19ks6tk" n="1">
+                           <rest xml:id="h76v30u" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1fsqt7m" n="117">
+                     <staff xml:id="m117s1" n="1">
+                        <layer xml:id="m117s1l1" n="1">
+                           <rest xml:id="r5tdo18" dur="fusa" />
+                           <rest xml:id="r13ema5e" dur="fusa" />
+                           <note xml:id="nt7vct1" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nzyfmxs" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n46155t" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1ir2k2l" dur="fusa" oct="5" pname="c" />
+                        </layer>
+                     </staff>
+                     <dynam xml:id="dvqp6ew" label="f" tstamp="0">
+                        <rend xml:id="a4o0a7r" fontstyle="normal">forte</rend>
+                     </dynam>
+                     <slur xml:id="shhikfl" startid="#nzyfmxs" endid="#n46155t" />
+                  </measure>
+                  <measure xml:id="m1hwdyrt" n="118">
+                     <staff xml:id="m118s1" n="1">
+                        <layer xml:id="m118s1l1" n="1">
+                           <note xml:id="nfdze0f" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1ajx55g" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="nenmp93" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1vix3sw" dur="semiminima" oct="5" pname="c">
+                              <accid xml:id="a1tadmeh" accid="s" />
+                           </note>
+                           <note xml:id="nm5stb9" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a19rm24t" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="sphg99l" startid="#nfdze0f" endid="#n1ajx55g" />
+                  </measure>
+                  <measure xml:id="mzf8s6m" n="119">
+                     <staff xml:id="m119s1" n="1">
+                        <layer xml:id="m119s1l1" n="1">
+                           <note xml:id="n7dr1qv" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nlwdtat" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="x66chq3" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1de85cy" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nviipmj" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="a18wg30a" accid.ges="s" />
+                           </note>
+                           <note xml:id="n867sms" dur="fusa" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sx98brh" startid="#n7dr1qv" endid="#nlwdtat" />
+                  </measure>
+                  <measure xml:id="mbk7b8j" n="120">
+                     <staff xml:id="m120s1" n="1">
+                        <layer xml:id="m120s1l1" n="1">
+                           <note xml:id="n6fjsee" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="p4pv68d" accid.ges="s" />
+                           </note>
+                           <note xml:id="nptk9ip" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="r1o1w6pv" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1x3x5wl" dur="semiminima" oct="5" pname="e" />
+                           <rest xml:id="r1borkjy" dur="fusa" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="u1kf6imy" />
+                  <measure xml:id="m1vhidm3" n="121">
+                     <staff xml:id="m121s1" n="1">
+                        <layer xml:id="m121s1l1" n="1">
+                           <note xml:id="ngw5v3b" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1rhdiu2" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="i1f6zqkx" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1e7c9ji" dur="fusa" oct="5" pname="e" />
+                           <rest xml:id="r1wcdno" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="sl94ci3" startid="#ngw5v3b" endid="#n1rhdiu2" />
+                  </measure>
+                  <measure xml:id="m1lkj7i1" n="122">
+                     <staff xml:id="m122s1" n="1">
+                        <layer xml:id="m122s1l1" n="1">
+                           <note xml:id="ni4979d" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n1he3x13" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="ntrmz4g" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="b1wplyhu" accid.ges="s" />
+                           </note>
+                           <rest xml:id="raln5ne" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1c3h94n" startid="#ni4979d" endid="#n1he3x13" />
+                  </measure>
+                  <measure xml:id="mtama91" n="123">
+                     <staff xml:id="m123s1" n="1">
+                        <layer xml:id="m123s1l1" n="1">
+                           <note xml:id="n1gx9za8" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n1v153q6" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="n1fwyrn0" dur="fusa" oct="5" pname="g" />
+                           <rest xml:id="ryuyyt9" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s2ii3y6" startid="#n1gx9za8" endid="#n1v153q6" />
+                  </measure>
+                  <measure xml:id="mrmldkz" n="124">
+                     <staff xml:id="m124s1" n="1">
+                        <layer xml:id="m124s1l1" n="1">
+                           <note xml:id="ngc2tyj" dur="fusa" oct="6" pname="c" />
+                           <note xml:id="n149v6dx" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n15d4htz" dur="fusa" oct="5" pname="a" />
+                           <rest xml:id="r1lgbq4" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1xx3bzn" startid="#ngc2tyj" endid="#n149v6dx" />
+                  </measure>
+                  <annot xml:id="h1g7x0q" plist="#raln5ne #ryuyyt9 #r1lgbq4">In Mutij's print, semibrevis rests in three meter are of the duration of three fusa rests.</annot>
+                  <measure xml:id="m1qk34ia" n="125">
+                     <staff xml:id="m125s1" n="1">
+                        <layer xml:id="m125s1l1" n="1">
+                           <note xml:id="n1jo4cgh" dur="fusa" oct="6" pname="d" />
+                           <note xml:id="n14vrdg" dur="fusa" oct="6" pname="c" />
+                           <note xml:id="na9e6dz" dur="fusa" oct="5" pname="b" />
+                           <note xml:id="n1f5mmiw" dur="semiminima" oct="5" pname="a" />
+                           <note xml:id="n1or26o2" dur="fusa" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1kgftwp" startid="#n1jo4cgh" endid="#n14vrdg" />
+                  </measure>
+                  <measure xml:id="m4m7us1" n="126">
+                     <staff xml:id="m126s1" n="1">
+                        <layer xml:id="m126s1l1" n="1">
+                           <note xml:id="n1clz4pq" dur="semiminima" oct="5" pname="a" />
+                           <note xml:id="n1jhgr17" dur="fusa" oct="5" pname="a" />
+                           <note xml:id="nl50pi6" dur="semiminima" oct="5" pname="b" />
+                           <rest xml:id="r1g0x7k" dur="fusa" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="snmdf3p" />
+                  <measure xml:id="m1be8e01" n="127">
+                     <staff xml:id="m127s1" n="1">
+                        <layer xml:id="m127s1l1" n="1">
+                           <multiRest xml:id="x5xeg5q224" num="3" />
+                           <space xml:id="p35apwv2334" dots="1" dur="2" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mpe9e8m" n="128">
+                     <staff xml:id="m128s1" n="1">
+                        <layer xml:id="m128s1l1" n="1">
+                           <rest xml:id="rlznzsn" dur="fusa" />
+                           <rest xml:id="r1yit8dp" dur="fusa" />
+                           <note xml:id="narlom6" dur="fusa" oct="5" pname="b" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m10p8is7" n="129">
+                     <staff xml:id="m129s1" n="1">
+                        <layer xml:id="m129s1l1" n="1">
+                           <note xml:id="n7dderp" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1s2n5ep" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="fz44cgx" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1oovkpy" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n13pm63n" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="iocilhx" accid.ges="s" />
+                           </note>
+                           <note xml:id="nfys7m0" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="nhzuixl" dur="fusa" oct="5" pname="a" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s13vj7vj" startid="#n7dderp" endid="#n1s2n5ep" />
+                     <slur xml:id="s9qhrob" startid="#n13pm63n" endid="#nfys7m0" />
+                  </measure>
+                  <measure xml:id="m1om75ky" n="130">
+                     <staff xml:id="m130s1" n="1">
+                        <layer xml:id="m130s1l1" n="1">
+                           <note xml:id="n1gq366t" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1mm9uln" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="a172rspg" accid.ges="s" />
+                           </note>
+                           <note xml:id="n129mf8d" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="nxkgsub" dur="semiminima" oct="5" pname="b" />
+                           <note xml:id="n152qbb7" dur="fusa" oct="5" pname="a">
+                              <accid xml:id="ajjsz8k" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1pzvd68" startid="#n1gq366t" endid="#n1mm9uln" />
+                  </measure>
+                  <measure xml:id="m1fup7q" n="131">
+                     <staff xml:id="m131s1" n="1">
+                        <layer xml:id="m131s1l1" n="1">
+                           <note xml:id="n5pofmw" dur="semiminima" oct="5" pname="b" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <note xml:id="n11q2h31" dur="semiminima" oct="5" pname="a" num="2" numbase="3">
+                              <accid xml:id="aldryl6" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="msjtii0" right="invis" metcon="false" n="132">
+                     <staff xml:id="m132s1" n="1">
+                        <layer xml:id="m132s1l1" n="1">
+                           <note xml:id="nwollj2" dur="semiminima" oct="5" pname="b" num="2" numbase="3" />
+                           <dot form="aug" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="k1f6ye8e" />
+                  <measure xml:id="vlzu3fl" metcon="false">
+                     <staff xml:id="e1cgkmm1" n="1">
+                        <layer xml:id="f1b6eo71" n="1">
+                           <note xml:id="nycd4cw" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1atcate" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n7ou9yz" dur="fusa" oct="5" pname="d" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="svytu9o" startid="#nycd4cw" endid="#n1atcate" />
+                  </measure>
+                  <measure xml:id="m1t5hn4t" n="133">
+                     <staff xml:id="m133s1" n="1">
+                        <layer xml:id="m133s1l1" n="1">
+                           <note xml:id="n1w4qym0" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a26wlsk" accid="s" />
+                           </note>
+                           <note xml:id="n14o2wah" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1j42cye" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a1hrran3" accid.ges="s" />
+                           </note>
+                           <note xml:id="n11tzs38" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="ndpyhve" dur="fusa" oct="5" pname="c">
+                              <accid xml:id="a24jkhc" accid="s" />
+                           </note>
+                           <note xml:id="n1ldyg2q" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="suhskcn" startid="#n1w4qym0" endid="#n14o2wah" />
+                     <slur xml:id="sdn71hv" startid="#n11tzs38" endid="#ndpyhve" curvedir="above" />
+                  </measure>
+                  <measure xml:id="m1knp5ud" n="134">
+                     <staff xml:id="m134s1" n="1">
+                        <layer xml:id="m134s1l1" n="1">
+                           <note xml:id="n2twcvj" dur="semiminima" oct="4" pname="a" num="2" numbase="3">
+                              <accid xml:id="aj8hdl6" accid="s" />
+                           </note>
+                           <dot form="aug" />
+                           <note xml:id="n10y0mjc" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="vapsvuo" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1i2jgcz" dur="fusa" oct="4" pname="e" />
+                           <note xml:id="n1hwynhn" dur="fusa" oct="4" pname="f">
+                              <accid xml:id="yghkogb" accid.ges="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s142bcn3" startid="#n10y0mjc" endid="#n1i2jgcz" />
+                  </measure>
+                  <measure xml:id="m71v8ji" n="135">
+                     <staff xml:id="m135s1" n="1">
+                        <layer xml:id="m135s1l1" n="1">
+                           <note xml:id="nhrlpv9" dur="fusa" oct="4" pname="g">
+                              <accid xml:id="a1oopv7m" accid="s" />
+                           </note>
+                           <note xml:id="nayo6wv" dur="fusa" oct="4" pname="a">
+                              <accid xml:id="a1iajtza" accid="s" />
+                           </note>
+                           <note xml:id="n1c2uong" dur="fusa" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="n1w2qou5" dur="semiminima" oct="4" pname="b" stem.dir="up" />
+                           <note xml:id="nqytd8e" dur="fusa" oct="4" pname="a">
+                              <accid xml:id="a6u43wa" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s129m7yq" startid="#nhrlpv9" endid="#nayo6wv" />
+                  </measure>
+                  <measure xml:id="m1va6sb8" n="136">
+                     <staff xml:id="m136s1" n="1">
+                        <layer xml:id="m136s1l1" n="1">
+                           <note xml:id="nc0fnel" dur="semiminima" oct="4" pname="b" stem.dir="down" num="2" numbase="3" />
+                           <dot form="aug" />
+                           <rest xml:id="r12n5qid" dur="semibrevis" num="8" numbase="3" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mrk83ws" right="invis" metcon="false" n="137">
+                     <staff xml:id="m137s1" n="1">
+                        <layer xml:id="m137s1l1" n="1">
+                           <rest xml:id="r1yxxuhj" dur="fusa" />
+                           <rest xml:id="r8efe7c" dur="fusa" />
+                           <note xml:id="n1nr8ue9" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <sb xml:id="a1pb6pq4" />
+                  <measure xml:id="w1pokwsa" metcon="false">
+                     <staff xml:id="f1fapkwf" n="1">
+                        <layer xml:id="g1xbn0r5" n="1">
+                           <note xml:id="n1q6rw3e" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="ny146ss" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="n1pu5oyo" dur="fusa" oct="5" pname="c" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="szboxr9" startid="#n1q6rw3e" endid="#ny146ss" />
+                  </measure>
+                  <measure xml:id="m1rxtyrn" n="138">
+                     <staff xml:id="m138s1" n="1">
+                        <layer xml:id="m138s1l1" n="1">
+                           <note xml:id="n43eho" dur="fusa" oct="5" pname="d" />
+                           <note xml:id="nu2zih" dur="fusa" oct="5" pname="c" />
+                           <note xml:id="nfmg2i" dur="fusa" oct="4" pname="b" stem.dir="down" />
+                           <note xml:id="n1c6t4ul" dur="semiminima" oct="5" pname="c">
+                              <accid xml:id="axqbfdw" accid="s" />
+                           </note>
+                           <note xml:id="nqr7b73" dur="fusa" oct="5" pname="d">
+                              <accid xml:id="a3tdcqw" accid="s" />
+                           </note>
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1tt3xcq" startid="#n43eho" endid="#nu2zih" />
+                  </measure>
+                  <measure xml:id="m1mrivu4" n="139">
+                     <staff xml:id="m139s1" n="1">
+                        <layer xml:id="m139s1l1" n="1">
+                           <note xml:id="n1hzv8rv" dur="fusa" oct="5" pname="e" />
+                           <note xml:id="n1od0qdp" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="htlqinh" accid.ges="s" />
+                           </note>
+                           <note xml:id="n16c91ep" dur="fusa" oct="5" pname="g" />
+                           <note xml:id="n1rdzv7x" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="k1lpnm77" accid.ges="s" />
+                           </note>
+                           <note xml:id="n1o004e9" dur="fusa" oct="5" pname="g" />
+                        </layer>
+                     </staff>
+                     <slur xml:id="s1ka5v33" startid="#n1hzv8rv" endid="#n1od0qdp" />
+                  </measure>
+                  <measure xml:id="m1hrnibs" n="140">
+                     <staff xml:id="m140s1" n="1">
+                        <layer xml:id="m140s1l1" n="1">
+                           <note xml:id="n1u4q9ka" dur="semiminima" oct="5" pname="f">
+                              <accid xml:id="zruoz8b" accid.ges="s" />
+                           </note>
+                           <note xml:id="n7ywogc" dur="fusa" oct="5" pname="f">
+                              <accid xml:id="b13kruss" accid.ges="s" />
+                           </note>
+                           <note xml:id="nn7qvrr" dur="semiminima" oct="5" pname="e" />
+                           <note xml:id="n1f5lpg0" dur="fusa" oct="4" pname="e" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="m1isk1q1" n="141">
+                     <staff xml:id="m141s1" n="1">
+                        <layer xml:id="m141s1l1" n="1">
+                           <note xml:id="nld18bt" dur="semiminima" oct="4" pname="e" />
+                           <note xml:id="n194dwv1" dur="fusa" oct="4" pname="d">
+                              <accid xml:id="a1j36mpr" accid="s" />
+                           </note>
+                           <note xml:id="nc03hji" dur="semiminima" oct="4" pname="e" />
+                           <rest xml:id="r1xcjxs5" dur="fusa" />
+                        </layer>
+                     </staff>
+                  </measure>
+                  <measure xml:id="mbltovr" right="dbl" n="142">
+                     <staff xml:id="m142s1" n="1">
+                        <layer xml:id="m142s1l1" n="1">
+                           <note xml:id="nfmkd66" dur="semiminima" oct="4" pname="d">
+                              <accid xml:id="acta6dk" accid="s" />
+                           </note>
+                           <rest xml:id="rxehmoz" dur="fusa" />
+                           <note xml:id="n592m18" dur="semiminima" oct="4" pname="e" />
+                           <rest xml:id="r1enmhof" dur="fusa" />
+                        </layer>
+                     </staff>
+                  </measure>
+               </section>
+            </score>
+         </mdiv>
+      </body>
+   </music>
+</mei>

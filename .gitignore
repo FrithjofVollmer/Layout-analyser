@@ -1,1 +1,8 @@
 .DS_Store
+.venv/
+__pycache__/
+*.egg-info/
+
+# per-file analysis results (regenerate with: python -m layout_analyser all)
+examples/analyses/*/
+!examples/analyses/comparisons/

@@ -1,0 +1,1442 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<title>Layout-analyser – evaluation report</title><style>body{font:15px/1.55 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif;color:#191919;margin:0;background:#fafafa}
+main{max-width:1180px;margin:0 auto;padding:24px 28px 80px;background:#fff}
+h1{font-size:26px;margin:.2em 0}h2{font-size:20px;margin-top:2em;border-bottom:1px solid #e6e6e6;padding-bottom:4px}
+h3{font-size:16px;margin-top:1.6em}.sub{color:#666;font-weight:normal;font-size:.8em}
+table{border-collapse:collapse;font-size:12.5px;margin:10px 0 16px;display:block;overflow-x:auto}
+th,td{border-bottom:1px solid #e6e6e6;padding:4px 8px;text-align:left;vertical-align:top}
+th{color:#666;font-weight:600;background:#f6f6f6}code{font-size:12.5px;background:#f2f2f2;padding:1px 4px;border-radius:3px}
+.note{background:#f3f8fe;border-left:3px solid #257de0;padding:8px 12px;margin:12px 0}
+.warn{background:#fff6ee;border-left:3px solid #f47230;padding:8px 12px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px}
+.grid img,.fig{width:100%;border:1px solid #eee;background:#fff}
+details{margin:8px 0}summary{cursor:pointer;color:#1757ac}a{color:#1757ac}</style></head><body><main>
+<h1>Layout-analyser: evaluation report</h1>
+<p class="sub">Generated 2026-12-08 · layout_analyser 0.1.0 · music21 10.5.2 · Verovio 6.4.1-fbe8f46 ·
+7 MEI files · regenerate with <code>python -m layout_analyser evaluate</code></p>
+
+<div class="note"><b>Purpose.</b> This report reviews the three analyses step by step: (1) is the MEI read
+completely and correctly, (2) are the layout metrics consistent, (3) how reliable is the harmonic analysis and what
+does it say about breaks, (4) how do the sources compare with Mutij 1681. Tables marked <i>check</i> are recomputed from
+the MEI and the CSV results; paragraphs headed <i>Review</i> are the reviewer's reading of the run of 2026-12-08.</div>
+
+<h2>Contents</h2><ol><li><a href="#s1">Reading the MEI</a> (incl. <a href="#diag">feedback and outliers</a>)</li><li><a href="#s2">Layout Basics</a></li>
+<li><a href="#s3">Harmonic correlation</a> (incl. <a href="#scores">annotated scores</a>)</li>
+<li><a href="#s4">"Urtext" correlation</a></li><li><a href="#s5">Assessment and next steps</a></li></ol>
+
+<h2 id="s1">1 · Reading the MEI</h2>
+<p><b>Check.</b> Every <code>&lt;note&gt;</code>, rest and break of the MEI must be present in the reader's model.
+Layer durations are recomputed in eighth notes and compared with the time signature. <i>Accidentals not encoded</i>: notes
+that would need a carried accidental but encode neither <code>@accid</code> nor <code>@accid.ges</code> (pitches are read per note).</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>measures</th>
+      <th>notes MEI (in ossia) / read</th>
+      <th>rests MEI (in ossia) / read</th>
+      <th>sb+pb MEI / read</th>
+      <th>pages</th>
+      <th>page size</th>
+      <th>notation</th>
+      <th>layers ≠ meter</th>
+      <th>accidentals not encoded</th>
+      <th>status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>623</td>
+      <td>8836 (88) / 8748</td>
+      <td>631 (6) / 625</td>
+      <td>131 / 131</td>
+      <td>22</td>
+      <td>—</td>
+      <td>CMN</td>
+      <td>139 / 1461</td>
+      <td>113</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>145</td>
+      <td>491 (0) / 491</td>
+      <td>47 (0) / 47</td>
+      <td>23 / 23</td>
+      <td>3</td>
+      <td>23.7 × 17.5 cm</td>
+      <td>white mensural</td>
+      <td>13 / 145</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>146</td>
+      <td>1445 (0) / 1445</td>
+      <td>144 (0) / 144</td>
+      <td>23 / 23</td>
+      <td>3</td>
+      <td>23.7 × 17.5 cm</td>
+      <td>white mensural</td>
+      <td>24 / 438</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>194</td>
+      <td>492 (0) / 492</td>
+      <td>47 (0) / 47</td>
+      <td>21 / 21</td>
+      <td>2</td>
+      <td>—</td>
+      <td>CMN</td>
+      <td>10 / 194</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>201</td>
+      <td>1448 (0) / 1448</td>
+      <td>149 (0) / 149</td>
+      <td>22 / 22</td>
+      <td>2</td>
+      <td>—</td>
+      <td>CMN</td>
+      <td>0 / 603</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>195</td>
+      <td>492 (0) / 492</td>
+      <td>47 (0) / 47</td>
+      <td>14 / 14</td>
+      <td>1</td>
+      <td>33 × 24 cm</td>
+      <td>CMN</td>
+      <td>12 / 195</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>202</td>
+      <td>1448 (0) / 1448</td>
+      <td>149 (0) / 149</td>
+      <td>15 / 15</td>
+      <td>1</td>
+      <td>33 × 24 cm</td>
+      <td>CMN</td>
+      <td>6 / 606</td>
+      <td>0</td>
+      <td>ok</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> All notes and rests of the main text are read. The only exception is by design: the 88 notes and 6 rests
+in Beethoven's four <code>&lt;ossia&gt;</code> staves (mm. 8, 12, 31) are alternative readings. They are not part of the
+event model (line metrics, harmony, comparison) but are counted as printed signs in the sign density. Breaks match the encoding: <code>&lt;sb&gt;</code> + <code>&lt;pb&gt;</code>
+without a measure between them count as one page break, and breaks before the first measure (e.g. the opening
+<code>&lt;pb&gt;</code> of the Walsh and Sherard scores) do not start an empty page. Layers that do not fill the
+time signature are encoding features, not reading errors: upbeats and split repeat bars (<code>@metcon="false"</code>, Beethoven), and
+multi-measure rests followed by notes in the same bar (Corelli parts). Mensural durations of the Mutij print
+(<code>@num/@numbase</code>, <code>&lt;dot form="aug"&gt;</code>) add up to the bar lengths of the modern-equivalent meters.
+Accidentals: the Corelli encodings give every carried accidental as <code>@accid.ges</code>, so reading per note changes nothing
+there. The Beethoven encoding relies on the measure-wide validity of 113 written accidentals (110 naturals, 3 sharps) without
+<code>@accid.ges</code>; read per note, these notes follow the key signature (E♭ major), e.g. E♭ instead of E. They are listed in
+<code>diagnostics.csv</code> and affect the Beethoven harmony at these notes.</p>
+<h3 id="diag">Check: feedback on missing data, encoding gaps and outliers</h3>
+<p>Findings of all stages per file and category (<code>examples/analyses/diagnostics_summary.csv</code>). Warnings mean that a
+result is missing, partial or doubtful; <i>info</i> marks an applied assumption. Extreme outliers: robust z &gt; 3.5 (median/MAD).</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>info: assumption</th>
+      <th>info: few cases</th>
+      <th>info: partial encoding</th>
+      <th>warning: accidental not encoded</th>
+      <th>warning: extreme outlier</th>
+      <th>warning: missing data</th>
+      <th>warning: overfull measure</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>113</td>
+      <td>27</td>
+      <td>3</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>3</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>3</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>1</td>
+      <td>1</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>3</td>
+      <td>1</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>1</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>10</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>0</td>
+      <td>1</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<details><summary>All warnings except the 113 Beethoven accidentals (64)</summary><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>stage</th>
+      <th>category</th>
+      <th>location</th>
+      <th>message</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>reading</td>
+      <td>missing data</td>
+      <td>meiHead</td>
+      <td>No usable page size (no &lt;dimensions&gt; in header). cm-based ratios stay empty; give one with --page-size HxW.</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>missing data</td>
+      <td>system 20, page 5</td>
+      <td>System without a measure start (e.g. a cadenza after a mid-measure &lt;sb&gt;); per-measure ratios are empty.</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 39 (system 20, staff 1), page 5</td>
+      <td>noteheads per line = 88 vs. file median 33 (robust z = 4.1); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 138 (system 70, staff 1), page 13</td>
+      <td>noteheads per measure = 38 vs. file median 6.81667 (robust z = 8.0); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 139 (system 70, staff 2), page 13</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 140 (system 71, staff 1), page 13</td>
+      <td>noteheads per measure = 31 vs. file median 6.81667 (robust z = 6.2); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 141 (system 71, staff 2), page 13</td>
+      <td>noteheads per measure = 33 vs. file median 6.81667 (robust z = 6.7); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 142 (system 72, staff 1), page 13</td>
+      <td>noteheads per measure = 38 vs. file median 6.81667 (robust z = 8.0); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 143 (system 72, staff 2), page 13</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 144 (system 73, staff 1), page 14</td>
+      <td>noteheads per measure = 31 vs. file median 6.81667 (robust z = 6.2); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 145 (system 73, staff 2), page 14</td>
+      <td>noteheads per measure = 33 vs. file median 6.81667 (robust z = 6.7); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 146 (system 74, staff 1), page 14</td>
+      <td>noteheads per measure = 40 vs. file median 6.81667 (robust z = 8.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 148 (system 75, staff 1), page 14</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 153 (system 77, staff 2), page 14</td>
+      <td>noteheads per measure = 22 vs. file median 6.81667 (robust z = 3.9); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 154 (system 78, staff 1), page 14</td>
+      <td>noteheads per measure = 33.5 vs. file median 6.81667 (robust z = 6.8); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 155 (system 78, staff 2), page 14</td>
+      <td>noteheads per measure = 35.5 vs. file median 6.81667 (robust z = 7.3); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 158 (system 80, staff 1), page 15</td>
+      <td>noteheads per measure = 44 vs. file median 6.81667 (robust z = 9.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 159 (system 80, staff 2), page 15</td>
+      <td>noteheads per measure = 36 vs. file median 6.81667 (robust z = 7.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 161 (system 81, staff 2), page 15</td>
+      <td>noteheads per measure = 48 vs. file median 6.81667 (robust z = 10.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 162 (system 82, staff 1), page 15</td>
+      <td>noteheads per measure = 62 vs. file median 6.81667 (robust z = 14.1); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 163 (system 82, staff 2), page 15</td>
+      <td>noteheads per measure = 34 vs. file median 6.81667 (robust z = 7.0); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 164 (system 83, staff 1), page 15</td>
+      <td>noteheads per measure = 53 vs. file median 6.81667 (robust z = 11.8); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 165 (system 83, staff 2), page 15</td>
+      <td>noteheads per measure = 36 vs. file median 6.81667 (robust z = 7.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 166 (system 84, staff 1), page 15</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 170 (system 86, staff 1), page 16</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 172 (system 87, staff 1), page 16</td>
+      <td>noteheads per measure = 21 vs. file median 6.81667 (robust z = 3.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 174 (system 88, staff 1), page 16</td>
+      <td>noteheads per measure = 21.5 vs. file median 6.81667 (robust z = 3.8); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 177 (system 89, staff 2), page 16</td>
+      <td>noteheads per measure = 48 vs. file median 6.81667 (robust z = 10.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 179 (system 90, staff 2), page 16</td>
+      <td>noteheads per measure = 26 vs. file median 6.81667 (robust z = 4.9); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>harmony</td>
+      <td>missing data</td>
+      <td>after m. 12</td>
+      <td>sb not analysed: mid-measure break.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 84</td>
+      <td>Measure lasts 18 eighths, the meter allows 12 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 104</td>
+      <td>Measure lasts 24 eighths, the meter allows 18 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 127</td>
+      <td>Measure lasts 24 eighths, the meter allows 18 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 13 (system 13, staff 1), page 2</td>
+      <td>noteheads per line = 5 vs. file median 20 (robust z = -4.0); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>harmony</td>
+      <td>missing data</td>
+      <td>after m. 106</td>
+      <td>sb not analysed: measure not found in harmonic context.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 18 (system 6, staff 3), page 1</td>
+      <td>noteheads per line = 44 vs. file median 19.5 (robust z = 5.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 21 (system 7, staff 3), page 1</td>
+      <td>noteheads per line = 40 vs. file median 19.5 (robust z = 4.6); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 42 (system 14, staff 3), page 2</td>
+      <td>noteheads per line = 1 vs. file median 19.5 (robust z = -4.2); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>missing data</td>
+      <td>meiHead</td>
+      <td>No usable page size (header &lt;dimensions&gt; not numeric: '[TODO: height × width in cm, to be measured at the Bodleian]'). cm-based ratios stay empty; give one with --page-size HxW.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 20</td>
+      <td>Measure lasts 14 eighths, the meter allows 8 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 85</td>
+      <td>Measure lasts 18 eighths, the meter allows 12 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 124</td>
+      <td>Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 149</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 159</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 161</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 163</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 165</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 170</td>
+      <td>Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 189</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 3 (system 3, staff 1), page 1</td>
+      <td>noteheads per measure = 6 vs. file median 2.10556 (robust z = 5.2); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>reading</td>
+      <td>missing data</td>
+      <td>meiHead</td>
+      <td>No usable page size (header &lt;dimensions&gt; not numeric: '[TODO: height × width in cm, to be measured at the Bodleian]'). cm-based ratios stay empty; give one with --page-size HxW.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 4 (system 2, staff 1), page 1</td>
+      <td>noteheads per measure = 5.16667 vs. file median 2.11111 (robust z = 3.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 8 (system 3, staff 2), page 1</td>
+      <td>noteheads per measure = 6 vs. file median 2.11111 (robust z = 4.5); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>layout</td>
+      <td>extreme outlier</td>
+      <td>line 21 (system 7, staff 3), page 1</td>
+      <td>noteheads per measure = 5.42857 vs. file median 2.11111 (robust z = 3.8); check the encoding or a partial page/line</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 20</td>
+      <td>Measure lasts 14 eighths, the meter allows 8 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 85</td>
+      <td>Measure lasts 18 eighths, the meter allows 12 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 124</td>
+      <td>Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 149</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 159</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 161</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 163</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 165</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 170</td>
+      <td>Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>reading</td>
+      <td>overfull measure</td>
+      <td>m. 189</td>
+      <td>Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one &lt;measure&gt;); its system duration is too long.</td>
+    </tr>
+  </tbody>
+</table></details>
+<p><b>Review.</b> The missing page sizes (Beethoven, Sherard: TODO in the header) leave the cm-based ratios empty. The extreme
+outliers are mostly legitimate: the grace-note cadenza after m. 12 in Beethoven (88 noteheads on one line, system 20 without a
+measure start), the dense variation pages 13 ff., and partial lines at the ends of movements. <b>Overfull measures</b> in the
+three Vln 2 parts are encoding artefacts: a multi-measure rest and the following entry are encoded in one
+<code>&lt;measure&gt;</code> (e.g. Walsh and Sherard m. 20: one-bar rest + 6 eighths of notes, 14 eighths in a bar of 8; Mutij mm. 84, 104, 127). They lengthen the
+duration of the affected systems and explain why the part and score durations differ in the consistency check below.</p>
+
+<h2 id="s2">2 · Layout Basics</h2>
+<h3>Medians per file</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>pages</th>
+      <th>systems</th>
+      <th>lines</th>
+      <th>measures expanded</th>
+      <th>lines per page</th>
+      <th>systems per page</th>
+      <th>lines per cm page height</th>
+      <th>systems per cm page height</th>
+      <th>measures per line</th>
+      <th>measures per cm page width</th>
+      <th>noteheads per line</th>
+      <th>noteheads per measure</th>
+      <th>attacks per line</th>
+      <th>eighths per line</th>
+      <th>eighths per measure</th>
+      <th>signs per page</th>
+      <th>signs per cm2</th>
+      <th>signs per line</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>22</td>
+      <td>132</td>
+      <td>263</td>
+      <td>623</td>
+      <td>12</td>
+      <td>6</td>
+      <td>—</td>
+      <td>—</td>
+      <td>5</td>
+      <td>—</td>
+      <td>33</td>
+      <td>6.82</td>
+      <td>32</td>
+      <td>20</td>
+      <td>4</td>
+      <td>714</td>
+      <td>—</td>
+      <td>59.5</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>3</td>
+      <td>24</td>
+      <td>24</td>
+      <td>152</td>
+      <td>9</td>
+      <td>9</td>
+      <td>0.38</td>
+      <td>0.38</td>
+      <td>6</td>
+      <td>0.343</td>
+      <td>20</td>
+      <td>3.49</td>
+      <td>20</td>
+      <td>40</td>
+      <td>6</td>
+      <td>242</td>
+      <td>0.584</td>
+      <td>31</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>3</td>
+      <td>24</td>
+      <td>72</td>
+      <td>146</td>
+      <td>27</td>
+      <td>9</td>
+      <td>1.14</td>
+      <td>0.38</td>
+      <td>6</td>
+      <td>0.343</td>
+      <td>19.5</td>
+      <td>3.39</td>
+      <td>19</td>
+      <td>36</td>
+      <td>6</td>
+      <td>672</td>
+      <td>1.62</td>
+      <td>28.8</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>2</td>
+      <td>22</td>
+      <td>22</td>
+      <td>201</td>
+      <td>11</td>
+      <td>11</td>
+      <td>—</td>
+      <td>—</td>
+      <td>9.5</td>
+      <td>—</td>
+      <td>23</td>
+      <td>2.11</td>
+      <td>22.5</td>
+      <td>48</td>
+      <td>6</td>
+      <td>336</td>
+      <td>—</td>
+      <td>30.6</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>2</td>
+      <td>22</td>
+      <td>66</td>
+      <td>201</td>
+      <td>33</td>
+      <td>11</td>
+      <td>—</td>
+      <td>—</td>
+      <td>9.5</td>
+      <td>—</td>
+      <td>23</td>
+      <td>2.11</td>
+      <td>22</td>
+      <td>42.5</td>
+      <td>6</td>
+      <td>1.01e+03</td>
+      <td>—</td>
+      <td>30.7</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>1</td>
+      <td>15</td>
+      <td>15</td>
+      <td>202</td>
+      <td>15</td>
+      <td>15</td>
+      <td>0.455</td>
+      <td>0.455</td>
+      <td>11</td>
+      <td>0.458</td>
+      <td>33</td>
+      <td>2.27</td>
+      <td>31</td>
+      <td>70</td>
+      <td>6.36</td>
+      <td>761</td>
+      <td>0.961</td>
+      <td>50.7</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>1</td>
+      <td>15</td>
+      <td>45</td>
+      <td>202</td>
+      <td>45</td>
+      <td>15</td>
+      <td>1.36</td>
+      <td>0.455</td>
+      <td>11</td>
+      <td>0.458</td>
+      <td>32</td>
+      <td>2.18</td>
+      <td>30</td>
+      <td>66</td>
+      <td>6.36</td>
+      <td>2.12e+03</td>
+      <td>2.68</td>
+      <td>47.1</td>
+    </tr>
+  </tbody>
+</table>
+<h3>Check: parts vs. the scores that carry their breaks</h3>
+<p>The three Corelli scores carry the system and page breaks of the respective Violino II part, so systems, breaks and
+the content of the last measure before each break must agree with the part. (A part has one line per system, a score three.)</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>part</th>
+      <th>score (staff)</th>
+      <th>systems part / score</th>
+      <th>breaks part / score</th>
+      <th>last measure notes only, part / score</th>
+      <th>last event note, part / score</th>
+      <th>systems with different duration</th>
+      <th>Vln 2 event similarity (exact)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 (2)</td>
+      <td>24 / 24</td>
+      <td>23 / 23</td>
+      <td>18/23 / 18/23</td>
+      <td>20/23 / 20/23</td>
+      <td>14, 17, 22</td>
+      <td>0.983</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 (2)</td>
+      <td>15 / 15</td>
+      <td>14 / 15</td>
+      <td>13/14 / 13/14</td>
+      <td>13/14 / 13/14</td>
+      <td>4, 10, 12, 13, 14, 15</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 (2)</td>
+      <td>22 / 22</td>
+      <td>21 / 22</td>
+      <td>12/21 / 12/21</td>
+      <td>16/21 / 16/21</td>
+      <td>4, 13, 16, 18, 19, 21</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> Systems and the content of the last measure before each break agree for all three sources. System durations
+differ only where the part combines a multi-measure rest and notes in one <code>&lt;measure&gt;</code> (overfull measures, see
+above), or where the part's multi-measure rests span more bars than the score encodes (Mutij systems 14, 17, 22). This validates the break handling
+across two encodings of the same layout. The break counts differ only by the opening <code>&lt;pb&gt;</code> before
+m. 1 in the Walsh and Sherard scores, which is not counted as a break. The Vln 2 events of the Walsh and Sherard parts are
+identical in part and score. <b>Mutij part and Mutij score differ</b> in four places: m. 5 (part C5 C5, score
+C♯5 C♯5), m. 114 (part D4, score D♯4), and mm. 104 and 127 (rests written r:6 in the part, 3 × r:3 in the score; durations in eighths).
+The pitch differences are encoding inconsistencies that should be checked against the print. They also
+propagate to section 4. Medians per page are affected by partial first and last pages (title page, end of
+the work), which matters most for files with only 1–3 pages. Without a physical page size (Beethoven, Sherard: header contains a
+TODO), cm-based ratios stay empty by design.</p>
+<p><b>Review (Beethoven).</b> System 20 contains no measure start: after a <code>&lt;sb&gt;</code> inside m. 12 the
+encoding has a cadenza of 88 grace notes on its own system (one line in the upper staff). It is counted with 0 measures and 0 eighths
+of duration; per-measure ratios are left empty, and the line is flagged as an extreme outlier.</p>
+<details><summary>Beethoven_op35_1922Forberg</summary><div class='grid'><a href="../analyses/Beethoven_op35_1922Forberg/layout_per_line.svg"><img class="fig" src="../analyses/Beethoven_op35_1922Forberg/layout_per_line.svg" alt="Beethoven_op35_1922Forberg layout per line" loading="lazy"></a><a href="../analyses/Beethoven_op35_1922Forberg/layout_signs_per_page.svg"><img class="fig" src="../analyses/Beethoven_op35_1922Forberg/layout_signs_per_page.svg" alt="Beethoven_op35_1922Forberg signs per page" loading="lazy"></a><a href="../analyses/Beethoven_op35_1922Forberg/layout_breaks.svg"><img class="fig" src="../analyses/Beethoven_op35_1922Forberg/layout_breaks.svg" alt="Beethoven_op35_1922Forberg breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1681_Mutij_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1681_Mutij_Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1681_Mutij_Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1681_Mutij_Vln2 breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2 breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1735_Walsh_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1735_Walsh_Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1735_Walsh_Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1735_Walsh_Vln2 breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_per_line.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_per_line.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 layout per line" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_signs_per_page.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_signs_per_page.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 signs per page" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/layout_breaks.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 breaks" loading="lazy"></a></div></details>
+
+<h2 id="s3">3 · Harmonic correlation</h2>
+<h3>Check: reliability of the beat-wise labels</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>context</th>
+      <th>beats</th>
+      <th>high %</th>
+      <th>medium %</th>
+      <th>low %</th>
+      <th>none %</th>
+      <th>key uncertain %</th>
+      <th>measures &gt;1 change %</th>
+      <th>unanalysed breaks</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>own</td>
+      <td>1217</td>
+      <td>23.7</td>
+      <td>34.8</td>
+      <td>17.1</td>
+      <td>24.3</td>
+      <td>18.1</td>
+      <td>33.9</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>423</td>
+      <td>23.4</td>
+      <td>36.2</td>
+      <td>25.1</td>
+      <td>15.4</td>
+      <td>16.4</td>
+      <td>68.5</td>
+      <td>1</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>own</td>
+      <td>423</td>
+      <td>23.4</td>
+      <td>36.2</td>
+      <td>25.1</td>
+      <td>15.4</td>
+      <td>16.4</td>
+      <td>68.5</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>658</td>
+      <td>21.1</td>
+      <td>38.6</td>
+      <td>22.9</td>
+      <td>17.3</td>
+      <td>13.9</td>
+      <td>69.7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>own</td>
+      <td>658</td>
+      <td>21.1</td>
+      <td>38.6</td>
+      <td>22.9</td>
+      <td>17.3</td>
+      <td>13.9</td>
+      <td>69.7</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>658</td>
+      <td>21.3</td>
+      <td>38.6</td>
+      <td>22.8</td>
+      <td>17.3</td>
+      <td>13.9</td>
+      <td>69.8</td>
+      <td>0</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>own</td>
+      <td>658</td>
+      <td>21.3</td>
+      <td>38.6</td>
+      <td>22.8</td>
+      <td>17.3</td>
+      <td>13.9</td>
+      <td>69.8</td>
+      <td>0</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> Single-voice parts are analysed in the context of their source's score, so their figures equal
+those of the score; only the break mapping differs. The share of <i>low</i> labels (incomplete or non-tertian
+sonorities) and of measures with more than one change shows that the beat-wise reduction is sensitive to passing
+notes and suspensions. The labels are useful for locating harmonic events at breaks, not as a finished
+Roman-numeral analysis. The windowed key finder tends to read applied dominants as short key changes (e.g. E major in
+mm. 2–3 of the e-minor Grave), which inflates <i>key change across</i>.</p>
+<h3>Check: encoded vs. derived thoroughbass figures (Mutij score, m. 1)</h3>
+<p>The only encoded figures (<code>&lt;harm&gt;/&lt;fb&gt;</code>) are those under the first bar of the Mutij score.
+They are compared with the intervals derived from the notes. Derived figures are never added to the source.</p>
+<table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>measure</th>
+      <th>beat</th>
+      <th>pitches</th>
+      <th>figures_source</th>
+      <th>figures_derived</th>
+      <th>figures_derived_abbrev</th>
+      <th>roman</th>
+      <th>confidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>1</td>
+      <td>E3 G4 B4</td>
+      <td>5</td>
+      <td>5/3</td>
+      <td>5/3</td>
+      <td>i</td>
+      <td>medium</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>2</td>
+      <td>E3 A4 C5</td>
+      <td>6/4</td>
+      <td>6/4</td>
+      <td>6/4</td>
+      <td>iv64</td>
+      <td>medium</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>3</td>
+      <td>E3 F#4 A4</td>
+      <td>4/2</td>
+      <td>4/2</td>
+      <td>4/2</td>
+      <td>ii42</td>
+      <td>low</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>4</td>
+      <td>D#3 F#4 B4</td>
+      <td>6</td>
+      <td>6/3</td>
+      <td>6</td>
+      <td>V6</td>
+      <td>medium</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> All four encoded figures (5 – 6/4 – 4/2 – 6) agree exactly with the intervals derived from the
+notes. This is a good check of the chord reduction. It also showed that in the white mensural notation of the Mutij score
+(no meter, tempus imperfectum) <code>@tstamp</code> counts in minimae. This rule is now applied to the figures and to the
+label placement. Before this review, the figures had been assigned to the wrong beats.</p>
+<h3>Check: harmony at break barlines vs. other barlines (internal barlines, sb or pb)</h3>
+<p>Rate at break barlines vs. rate at other barlines (Fisher's exact p).</p><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>file</th>
+      <th>n breaks / other</th>
+      <th>harmonic change across</th>
+      <th>key change across</th>
+      <th>any cadence before</th>
+      <th>authentic cadence before</th>
+      <th>half cadence before</th>
+      <th>dominant to tonic across</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Beethoven_op35_1922Forberg</td>
+      <td>109 / 492</td>
+      <td>0.72 vs 0.66 (p=0.26)</td>
+      <td>0.25 vs 0.30 (p=0.3)</td>
+      <td>0.15 vs 0.16 (p=0.88)</td>
+      <td>0.01 vs 0.00 (p=0.45)</td>
+      <td>0.11 vs 0.14 (p=0.44)</td>
+      <td>0.06 vs 0.05 (p=0.65)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>19 / 123</td>
+      <td>0.74 vs 0.89 (p=0.068)</td>
+      <td>0.21 vs 0.24 (p=1)</td>
+      <td>0.32 vs 0.22 (p=0.39)</td>
+      <td>0.00 vs 0.04 (p=1)</td>
+      <td>0.32 vs 0.15 (p=0.11)</td>
+      <td>0.16 vs 0.07 (p=0.2)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>20 / 122</td>
+      <td>0.75 vs 0.89 (p=0.14)</td>
+      <td>0.20 vs 0.24 (p=1)</td>
+      <td>0.30 vs 0.22 (p=0.41)</td>
+      <td>0.00 vs 0.04 (p=1)</td>
+      <td>0.30 vs 0.16 (p=0.12)</td>
+      <td>0.15 vs 0.07 (p=0.38)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>21 / 179</td>
+      <td>0.81 vs 0.85 (p=0.75)</td>
+      <td>0.24 vs 0.30 (p=0.62)</td>
+      <td>0.29 vs 0.24 (p=0.6)</td>
+      <td>0.05 vs 0.04 (p=1)</td>
+      <td>0.24 vs 0.18 (p=0.55)</td>
+      <td>0.19 vs 0.10 (p=0.26)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>21 / 179</td>
+      <td>0.81 vs 0.85 (p=0.75)</td>
+      <td>0.24 vs 0.30 (p=0.62)</td>
+      <td>0.29 vs 0.24 (p=0.6)</td>
+      <td>0.05 vs 0.04 (p=1)</td>
+      <td>0.24 vs 0.18 (p=0.55)</td>
+      <td>0.19 vs 0.10 (p=0.26)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>13 / 186</td>
+      <td>1.00 vs 0.84 (p=0.22)</td>
+      <td>0.38 vs 0.29 (p=0.53)</td>
+      <td>0.15 vs 0.25 (p=0.53)</td>
+      <td>0.00 vs 0.05 (p=1)</td>
+      <td>0.08 vs 0.19 (p=0.47)</td>
+      <td>0.00 vs 0.12 (p=0.37)</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>13 / 186</td>
+      <td>1.00 vs 0.84 (p=0.22)</td>
+      <td>0.38 vs 0.29 (p=0.53)</td>
+      <td>0.15 vs 0.25 (p=0.53)</td>
+      <td>0.00 vs 0.05 (p=1)</td>
+      <td>0.08 vs 0.19 (p=0.47)</td>
+      <td>0.00 vs 0.12 (p=0.37)</td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> No file shows a significant association between breaks and harmonic events (all p &gt; 0.05).
+In Mutij and Sherard, breaks follow a half cadence, or split a V–I progression, about twice as often as other barlines.
+Walsh shows the opposite. With 13–21 internal breaks per Corelli file, the tests have little power. Beethoven (109 breaks) shows no
+difference at all. Pooling
+the sources, or using phrase ends from a dedicated analysis, would be needed for firm conclusions.</p>
+<details><summary>Beethoven_op35_1922Forberg</summary><div class='grid'><a href="../analyses/Beethoven_op35_1922Forberg/harmony_timeline.svg"><img class="fig" src="../analyses/Beethoven_op35_1922Forberg/harmony_timeline.svg" alt="Beethoven_op35_1922Forberg harmony timeline" loading="lazy"></a><a href="../analyses/Beethoven_op35_1922Forberg/harmony_break_correlation.svg"><img class="fig" src="../analyses/Beethoven_op35_1922Forberg/harmony_break_correlation.svg" alt="Beethoven_op35_1922Forberg harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1681_Mutij_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1681_Mutij_Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1681_Mutij_Vln2 harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2 harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1735_Walsh_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1735_Walsh_Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1735_Walsh_Vln2 harmony at breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/harmony_timeline.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/harmony_timeline.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 harmony timeline" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/harmony_break_correlation.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/harmony_break_correlation.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 harmony at breaks" loading="lazy"></a></div></details>
+<h3 id="scores">Annotated scores (Verovio)</h3>
+<p>Each score is rendered with its encoded system and page breaks. The harmonic analysis appears as an extra row
+under the lowest staff of every system, at the event that begins the beat. Colour and style show the certainty of each
+label. The cell maps summarise the same results by page (panel), system (row) and measure (cell).</p>
+<p class="legend">Analysis row: <span><b style="color:#1757ac">key:</b> local key where it changes</span> <span><b style="color:#0b7a57;font-style:normal;font-weight:bold">V</b> high confidence: complete triad/seventh chord, certain key</span> <span><b style="color:#b35300;font-style:italic;font-weight:normal">V</b> medium: incomplete or uncertain key</span> <span><b style="color:#b02a6b;font-style:italic;font-weight:normal">(V)</b> (low): non-tertian sonority and/or uncertain key</span></p>
+<h3>Beethoven_op35_1922Forberg</h3><p><a href='scores/Beethoven_op35_1922Forberg/index.html'><b>Open the annotated score (22 pages, 734 labels)</b></a></p><div class='grid'><a href="scores/Beethoven_op35_1922Forberg/page_01.png"><img class="fig" src="scores/Beethoven_op35_1922Forberg/page_01.png" alt="Beethoven_op35_1922Forberg page 1" loading="lazy"></a><a href="figures/Beethoven_op35_1922Forberg_harmony_layout_map.svg"><img class="fig" src="figures/Beethoven_op35_1922Forberg_harmony_layout_map.svg" alt="Beethoven_op35_1922Forberg layout map" loading="lazy"></a></div><h3>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</h3><p><a href='scores/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/index.html'><b>Open the annotated score (3 pages, 318 labels)</b></a> · <span class=sub>covers the harmonic context of Corelli_op1_no2_1681_Mutij_Vln2</span></p><div class='grid'><a href="scores/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/page_01.png"><img class="fig" src="scores/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/page_01.png" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 page 1" loading="lazy"></a><a href="figures/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2_harmony_layout_map.svg"><img class="fig" src="figures/Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2_harmony_layout_map.svg" alt="Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 layout map" loading="lazy"></a></div><h3>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</h3><p><a href='scores/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/index.html'><b>Open the annotated score (2 pages, 456 labels)</b></a> · <span class=sub>covers the harmonic context of Corelli_op1_no2_1700_Sherard_Vln2</span></p><div class='grid'><a href="scores/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/page_01.png"><img class="fig" src="scores/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/page_01.png" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 page 1" loading="lazy"></a><a href="figures/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2_harmony_layout_map.svg"><img class="fig" src="figures/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2_harmony_layout_map.svg" alt="Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 layout map" loading="lazy"></a></div><h3>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</h3><p><a href='scores/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/index.html'><b>Open the annotated score (1 page, 456 labels)</b></a> · <span class=sub>covers the harmonic context of Corelli_op1_no2_1735_Walsh_Vln2</span></p><div class='grid'><a href="scores/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/page_01.png"><img class="fig" src="scores/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/page_01.png" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 page 1" loading="lazy"></a><a href="figures/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2_harmony_layout_map.svg"><img class="fig" src="figures/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2_harmony_layout_map.svg" alt="Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 layout map" loading="lazy"></a></div>
+<div class="warn">The renderings are evaluation copies: the MEI files in <code>examples/MEI</code> are not
+changed. In the Mutij score the encoded figures of m. 1 appear directly above the analysis line.</div>
+
+<h2 id="s4">4 · "Urtext" correlation (reference: Mutij 1681)</h2>
+<h3>Similarity of event sequences and break positions</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>compared</th>
+      <th>reference</th>
+      <th>staff</th>
+      <th>events ref / cmp</th>
+      <th>exact</th>
+      <th>enharmonic</th>
+      <th>pitch only</th>
+      <th>rhythm only</th>
+      <th>differences (exact)</th>
+      <th>breaks identical / within ±2</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>1</td>
+      <td>545 / 546</td>
+      <td>0.975</td>
+      <td>0.975</td>
+      <td>0.992</td>
+      <td>0.981</td>
+      <td>15</td>
+      <td>1 / 4 of 14</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_Vln2</td>
+      <td>1</td>
+      <td>545 / 546</td>
+      <td>0.972</td>
+      <td>0.972</td>
+      <td>0.988</td>
+      <td>0.981</td>
+      <td>17</td>
+      <td>5 / 7 of 21</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>1</td>
+      <td>546 / 547</td>
+      <td>0.992</td>
+      <td>0.992</td>
+      <td>0.994</td>
+      <td>0.997</td>
+      <td>5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>2</td>
+      <td>545 / 546</td>
+      <td>0.992</td>
+      <td>0.992</td>
+      <td>0.997</td>
+      <td>0.992</td>
+      <td>6</td>
+      <td>1 / 4 of 14</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>3</td>
+      <td>498 / 504</td>
+      <td>0.982</td>
+      <td>0.982</td>
+      <td>0.994</td>
+      <td>0.982</td>
+      <td>12</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>1</td>
+      <td>546 / 547</td>
+      <td>0.992</td>
+      <td>0.992</td>
+      <td>0.994</td>
+      <td>0.997</td>
+      <td>5</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>2</td>
+      <td>545 / 546</td>
+      <td>0.988</td>
+      <td>0.988</td>
+      <td>0.994</td>
+      <td>0.992</td>
+      <td>8</td>
+      <td>5 / 7 of 21</td>
+    </tr>
+    <tr>
+      <td>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2</td>
+      <td>Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</td>
+      <td>3</td>
+      <td>498 / 504</td>
+      <td>0.982</td>
+      <td>0.982</td>
+      <td>0.994</td>
+      <td>0.982</td>
+      <td>12</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+<p><b>Review.</b> Walsh and Sherard agree with Mutij in 97–99 % of the events per voice. Exact and enharmonic
+similarity are identical, so there are no enharmonic respellings. Spot check: the first difference, m. 5
+(C5 in the Mutij part vs. C♯5 in Walsh), is encoded exactly so (<code>pname="c"</code> without accidental vs.
+<code>accid="s"</code>). However, the Mutij <i>score</i> has C♯5 here (see section 2), so the part comparison and the
+score comparison disagree at this point, and likewise at m. 114 (D/D♯). Many differences are re-barrings and re-notations rather than different music: Mutij
+bars the closing Allegro in double-length measures (Mutij m. 104 = Walsh m. 124), writes rests as
+r:6 where Walsh has three r:3 (eighths), and splits or merges tied notes. These appear as <i>replace</i> operations in the
+exact mode but not in <i>pitch only</i>. Break positions are therefore compared in the aligned event sequence, not
+by measure number. Only 1 (Walsh) and 5 (Sherard) of the breaks fall on exactly the same event as in Mutij. This is
+consistent with the different page formats (Mutij 23.7 × 17.5 cm vs. Walsh 33 × 24 cm): the copies did not take over
+the layout of the first print.</p>
+<h3>Group comparisons: where the three sources differ most</h3>
+<p>From <code>examples/analyses/comparisons/</code>; full tables in <code>parts_metrics.csv</code> and
+<code>scores_metrics.csv</code>.</p>
+<div class="grid"><a href="../analyses/comparisons/parts_overview.svg"><img class="fig" src="../analyses/comparisons/parts_overview.svg" alt="parts overview" loading="lazy"></a>
+<a href="../analyses/comparisons/parts_sign_profile.svg"><img class="fig" src="../analyses/comparisons/parts_sign_profile.svg" alt="parts sign profile" loading="lazy"></a>
+<a href="../analyses/comparisons/parts_break_positions.svg"><img class="fig" src="../analyses/comparisons/parts_break_positions.svg" alt="parts break positions" loading="lazy"></a>
+<a href="../analyses/comparisons/scores_distributions.svg"><img class="fig" src="../analyses/comparisons/scores_distributions.svg" alt="scores distributions" loading="lazy"></a></div>
+<p><b>Review.</b> The largest well-documented differences between the parts concern the notation, not the notes.
+Sherard's manuscript has almost no slurs and ties (1.2 vs. 16.5–16.9 per 100 noteheads) and no ornament signs. Walsh
+fits the part on one page with the densest lines (761 signs per page vs. 242 in Mutij; 70 vs. 40 eighths per line).
+Breaks after a last measure containing rests are most frequent in Sherard (35 % of the system breaks vs. 24 % in Mutij and
+7 % in Walsh). The harmony-at-break rates differ widely but rest on 4–6 cases each.</p>
+<h3>Differences: Walsh Vln 2 vs. Mutij Vln 2 (first 15, exact mode)</h3><table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>staff</th>
+      <th>operation</th>
+      <th>ref_measures</th>
+      <th>cmp_measures</th>
+      <th>ref_events</th>
+      <th>cmp_events</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>5</td>
+      <td>5</td>
+      <td>C5:2 C5:2</td>
+      <td>C#5:2 C#5:2</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>82</td>
+      <td>82-83</td>
+      <td>E4:4</td>
+      <td>E4:2 E4:2</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>92</td>
+      <td>100</td>
+      <td>r:2</td>
+      <td>r:1 r:1</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>104</td>
+      <td>124</td>
+      <td>r:6 r:6 r:6</td>
+      <td>r:3 r:3 r:3</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>114</td>
+      <td>144</td>
+      <td>D4:3</td>
+      <td>D#4:3</td>
+    </tr>
+    <tr>
+      <td>1</td>
+      <td>replace</td>
+      <td>126-127</td>
+      <td>169-170</td>
+      <td>B5:2 r:1 r:6 r:6 r:6</td>
+      <td>B5:3 r:3 r:3 r:3</td>
+    </tr>
+  </tbody>
+</table>
+<details><summary>Corelli_op1_no2_1735_Walsh_Vln2 vs Corelli_op1_no2_1681_Mutij_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_similarity.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_similarity.svg" alt="similarity" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_layout.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_layout.svg" alt="layout" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_breaks.svg" alt="breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2 vs Corelli_op1_no2_1681_Mutij_Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_similarity.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_similarity.svg" alt="similarity" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_layout.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_layout.svg" alt="layout" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_Vln2/compare_breaks.svg" alt="breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 vs Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_similarity.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_similarity.svg" alt="similarity" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_layout.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_layout.svg" alt="layout" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_breaks.svg" alt="breaks" loading="lazy"></a></div></details><details><summary>Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 vs Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2</summary><div class='grid'><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_similarity.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_similarity.svg" alt="similarity" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_layout.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_layout.svg" alt="layout" loading="lazy"></a><a href="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_breaks.svg"><img class="fig" src="../analyses/Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2/urtext_vs_Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2/compare_breaks.svg" alt="breaks" loading="lazy"></a></div></details>
+
+<h2 id="s5">5 · Assessment and next steps</h2>
+<ul>
+<li><b>Reading and layout:</b> reliable. All notes, rests and breaks are recovered, including the mensural Mutij print,
+and parts and scores with the same layout give identical line and break statistics.</li>
+<li><b>Harmony:</b> usable as a positional indicator; the beat-wise labels need musicological review before
+interpretation (see the annotated scores). Options: a minimum duration for chord tones, suppressing labels on beats without new
+attacks, a longer key window, or AugmentedNet for the Beethoven variations.</li>
+<li><b>Break–harmony relation:</b> no significant effect in single files; pool sources or add more sources.</li>
+<li><b>Comparison:</b> robust for the musical text; for layout, the aligned break positions are the meaningful measure.
+Measure-based medians (measures per line) are not comparable between editions that bar differently.</li>
+<li><b>Encoding to check:</b> Mutij part vs. Mutij score, mm. 5 (C/C♯) and 114 (D/D♯).</li>
+<li><b>Annotated scores:</b> labels can still collide in very dense systems (e.g. Mutij Vivace, mm. 43–48). The
+CSV <code>harmony_slices.csv</code> has every beat.</li>
+<li><b>Data gaps:</b> page sizes for Beethoven (Forberg 1922) and Sherard (Bodleian) are missing. Two breaks could not be
+analysed harmonically (Mutij part after m. 106: measure numbering differs from the score; Beethoven m. 12: break
+inside the measure). See <code>harmony_gaps.csv</code>.</li>
+</ul>
+</main></body></html>

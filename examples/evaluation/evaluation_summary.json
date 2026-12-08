@@ -1,0 +1,383 @@
+{
+ "reading": [
+  {
+   "file": "Beethoven_op35_1922Forberg",
+   "measures": 623,
+   "notes MEI (in ossia) / read": "8836 (88) / 8748",
+   "rests MEI (in ossia) / read": "631 (6) / 625",
+   "sb+pb MEI / read": "131 / 131",
+   "pages": 22,
+   "page size": "\u2014",
+   "notation": "CMN",
+   "layers \u2260 meter": "139 / 1461",
+   "accidentals not encoded": 113,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "measures": 145,
+   "notes MEI (in ossia) / read": "491 (0) / 491",
+   "rests MEI (in ossia) / read": "47 (0) / 47",
+   "sb+pb MEI / read": "23 / 23",
+   "pages": 3,
+   "page size": "23.7 \u00d7 17.5 cm",
+   "notation": "white mensural",
+   "layers \u2260 meter": "13 / 145",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "measures": 146,
+   "notes MEI (in ossia) / read": "1445 (0) / 1445",
+   "rests MEI (in ossia) / read": "144 (0) / 144",
+   "sb+pb MEI / read": "23 / 23",
+   "pages": 3,
+   "page size": "23.7 \u00d7 17.5 cm",
+   "notation": "white mensural",
+   "layers \u2260 meter": "24 / 438",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "measures": 194,
+   "notes MEI (in ossia) / read": "492 (0) / 492",
+   "rests MEI (in ossia) / read": "47 (0) / 47",
+   "sb+pb MEI / read": "21 / 21",
+   "pages": 2,
+   "page size": "\u2014",
+   "notation": "CMN",
+   "layers \u2260 meter": "10 / 194",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "measures": 201,
+   "notes MEI (in ossia) / read": "1448 (0) / 1448",
+   "rests MEI (in ossia) / read": "149 (0) / 149",
+   "sb+pb MEI / read": "22 / 22",
+   "pages": 2,
+   "page size": "\u2014",
+   "notation": "CMN",
+   "layers \u2260 meter": "0 / 603",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "measures": 195,
+   "notes MEI (in ossia) / read": "492 (0) / 492",
+   "rests MEI (in ossia) / read": "47 (0) / 47",
+   "sb+pb MEI / read": "14 / 14",
+   "pages": 1,
+   "page size": "33 \u00d7 24 cm",
+   "notation": "CMN",
+   "layers \u2260 meter": "12 / 195",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "measures": 202,
+   "notes MEI (in ossia) / read": "1448 (0) / 1448",
+   "rests MEI (in ossia) / read": "149 (0) / 149",
+   "sb+pb MEI / read": "15 / 15",
+   "pages": 1,
+   "page size": "33 \u00d7 24 cm",
+   "notation": "CMN",
+   "layers \u2260 meter": "6 / 606",
+   "accidentals not encoded": 0,
+   "status": "ok"
+  }
+ ],
+ "consistency": [
+  {
+   "part": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "score (staff)": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2 (2)",
+   "systems part / score": "24 / 24",
+   "breaks part / score": "23 / 23",
+   "last measure notes only, part / score": "18/23 / 18/23",
+   "last event note, part / score": "20/23 / 20/23",
+   "systems with different duration": "14, 17, 22",
+   "Vln 2 event similarity (exact)": 0.983
+  },
+  {
+   "part": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "score (staff)": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2 (2)",
+   "systems part / score": "15 / 15",
+   "breaks part / score": "14 / 15",
+   "last measure notes only, part / score": "13/14 / 13/14",
+   "last event note, part / score": "13/14 / 13/14",
+   "systems with different duration": "4, 10, 12, 13, 14, 15",
+   "Vln 2 event similarity (exact)": 1.0
+  },
+  {
+   "part": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "score (staff)": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2 (2)",
+   "systems part / score": "22 / 22",
+   "breaks part / score": "21 / 22",
+   "last measure notes only, part / score": "12/21 / 12/21",
+   "last event note, part / score": "16/21 / 16/21",
+   "systems with different duration": "4, 13, 16, 18, 19, 21",
+   "Vln 2 event similarity (exact)": 1.0
+  }
+ ],
+ "harmony": [
+  {
+   "file": "Beethoven_op35_1922Forberg",
+   "context": "own",
+   "beats": 1217,
+   "high %": 23.7,
+   "medium %": 34.8,
+   "low %": 17.1,
+   "none %": 24.3,
+   "key uncertain %": 18.1,
+   "measures >1 change %": 33.9,
+   "unanalysed breaks": 1
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "context": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "beats": 423,
+   "high %": 23.4,
+   "medium %": 36.2,
+   "low %": 25.1,
+   "none %": 15.4,
+   "key uncertain %": 16.4,
+   "measures >1 change %": 68.5,
+   "unanalysed breaks": 1
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "context": "own",
+   "beats": 423,
+   "high %": 23.4,
+   "medium %": 36.2,
+   "low %": 25.1,
+   "none %": 15.4,
+   "key uncertain %": 16.4,
+   "measures >1 change %": 68.5,
+   "unanalysed breaks": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "context": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "beats": 658,
+   "high %": 21.1,
+   "medium %": 38.6,
+   "low %": 22.9,
+   "none %": 17.3,
+   "key uncertain %": 13.9,
+   "measures >1 change %": 69.7,
+   "unanalysed breaks": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "context": "own",
+   "beats": 658,
+   "high %": 21.1,
+   "medium %": 38.6,
+   "low %": 22.9,
+   "none %": 17.3,
+   "key uncertain %": 13.9,
+   "measures >1 change %": 69.7,
+   "unanalysed breaks": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "context": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "beats": 658,
+   "high %": 21.3,
+   "medium %": 38.6,
+   "low %": 22.8,
+   "none %": 17.3,
+   "key uncertain %": 13.9,
+   "measures >1 change %": 69.8,
+   "unanalysed breaks": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "context": "own",
+   "beats": 658,
+   "high %": 21.3,
+   "medium %": 38.6,
+   "low %": 22.8,
+   "none %": 17.3,
+   "key uncertain %": 13.9,
+   "measures >1 change %": 69.8,
+   "unanalysed breaks": 0
+  }
+ ],
+ "compare": [
+  {
+   "compared": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "staff": 1,
+   "events ref / cmp": "545 / 546",
+   "exact": 0.975,
+   "enharmonic": 0.975,
+   "pitch only": 0.992,
+   "rhythm only": 0.981,
+   "differences (exact)": 15,
+   "breaks identical / within \u00b12": "1 / 4 of 14"
+  },
+  {
+   "compared": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "staff": 1,
+   "events ref / cmp": "545 / 546",
+   "exact": 0.972,
+   "enharmonic": 0.972,
+   "pitch only": 0.988,
+   "rhythm only": 0.981,
+   "differences (exact)": 17,
+   "breaks identical / within \u00b12": "5 / 7 of 21"
+  },
+  {
+   "compared": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 1,
+   "events ref / cmp": "546 / 547",
+   "exact": 0.992,
+   "enharmonic": 0.992,
+   "pitch only": 0.994,
+   "rhythm only": 0.997,
+   "differences (exact)": 5,
+   "breaks identical / within \u00b12": ""
+  },
+  {
+   "compared": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 2,
+   "events ref / cmp": "545 / 546",
+   "exact": 0.992,
+   "enharmonic": 0.992,
+   "pitch only": 0.997,
+   "rhythm only": 0.992,
+   "differences (exact)": 6,
+   "breaks identical / within \u00b12": "1 / 4 of 14"
+  },
+  {
+   "compared": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 3,
+   "events ref / cmp": "498 / 504",
+   "exact": 0.982,
+   "enharmonic": 0.982,
+   "pitch only": 0.994,
+   "rhythm only": 0.982,
+   "differences (exact)": 12,
+   "breaks identical / within \u00b12": ""
+  },
+  {
+   "compared": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 1,
+   "events ref / cmp": "546 / 547",
+   "exact": 0.992,
+   "enharmonic": 0.992,
+   "pitch only": 0.994,
+   "rhythm only": 0.997,
+   "differences (exact)": 5,
+   "breaks identical / within \u00b12": ""
+  },
+  {
+   "compared": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 2,
+   "events ref / cmp": "545 / 546",
+   "exact": 0.988,
+   "enharmonic": 0.988,
+   "pitch only": 0.994,
+   "rhythm only": 0.992,
+   "differences (exact)": 8,
+   "breaks identical / within \u00b12": "5 / 7 of 21"
+  },
+  {
+   "compared": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "reference": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "staff": 3,
+   "events ref / cmp": "498 / 504",
+   "exact": 0.982,
+   "enharmonic": 0.982,
+   "pitch only": 0.994,
+   "rhythm only": 0.982,
+   "differences (exact)": 12,
+   "breaks identical / within \u00b12": ""
+  }
+ ],
+ "diagnostics": [
+  {
+   "file": "Beethoven_op35_1922Forberg",
+   "info: assumption": 0,
+   "info: few cases": 0,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 113,
+   "warning: extreme outlier": 27,
+   "warning: missing data": 3,
+   "warning: overfull measure": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "info: assumption": 1,
+   "info: few cases": 1,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 1,
+   "warning: missing data": 1,
+   "warning: overfull measure": 3
+  },
+  {
+   "file": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "info: assumption": 1,
+   "info: few cases": 1,
+   "info: partial encoding": 1,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 3,
+   "warning: missing data": 0,
+   "warning: overfull measure": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "info: assumption": 0,
+   "info: few cases": 1,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 1,
+   "warning: missing data": 1,
+   "warning: overfull measure": 10
+  },
+  {
+   "file": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "info: assumption": 0,
+   "info: few cases": 1,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 3,
+   "warning: missing data": 1,
+   "warning: overfull measure": 0
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "info: assumption": 1,
+   "info: few cases": 1,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 0,
+   "warning: missing data": 0,
+   "warning: overfull measure": 10
+  },
+  {
+   "file": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "info: assumption": 0,
+   "info: few cases": 1,
+   "info: partial encoding": 0,
+   "warning: accidental not encoded": 0,
+   "warning: extreme outlier": 0,
+   "warning: missing data": 0,
+   "warning: overfull measure": 0
+  }
+ ]
+}

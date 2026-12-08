@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "layout-analyser"
+version = "0.1.0"
+description = "Statistical analysis of MEI layouts: layout basics, harmonic correlation of breaks, source comparison."
+requires-python = ">=3.10"
+license = { text = "CC-BY-NC-4.0" }
+dependencies = [
+    "lxml>=5",
+    "music21>=9",
+    "numpy>=1.26",
+    "pandas>=2.1",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "verovio>=4.3",
+    "resvg-py>=0.2",
+    "pillow>=10",
+]
+
+[project.scripts]
+layout-analyser = "layout_analyser.cli:main"
+
+[tool.setuptools]
+packages = ["layout_analyser"]
