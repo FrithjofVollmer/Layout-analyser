@@ -12,15 +12,15 @@ One Python package (`layout_analyser/`) with a single command-line interface and
 
 | Module | Purpose |
 |---|---|
-| `mei.py` | MEI reader (lxml). Builds a document-ordered model of measures, events, `<sb>`/`<pb>` breaks, notational signs and encoded bass figures. Converts all durations to eighth notes, covering CMN (`@dur`, `@dots`, `<tuplet>`) and white mensural notation (`semibrevis`, `minima`, `@num`/`@numbase`, `<dot>`). Reports encoding gaps (e.g. accidentals that are not encoded per note). |
+| `mei.py` | MEI reader (lxml). Builds a document-ordered model of measures, events, `<sb>`/`<pb>` breaks, notational signs and encoded bass figures. Converts all durations to eighth notes, covering CMN (`@dur`, `@dots`, `<tuplet>`) and white mensural notation (`semibrevis`, `minima`, `@num`/`@numbase`, `<dot>`). Reads accidentals per note or per measure (scope from the source date and the encoding, or set by config/CLI; `@accid.ges` wins) and reports encoding gaps. |
 | `layout.py` | **1 · Layout Basics.** Counts per line (one staff of a system), per system and per page, the content of the last measure before each break, and file-level medians. |
 | `harmony.py` | **2 · Harmonic correlation.** Local key, beat-wise chord reduction, Roman numerals, intervals above the bass, and how these relate to `<sb>`/`<pb>`. |
 | `compare.py` | **3 · "Urtext" correlation.** Compares a source with a reference score: event sequences per voice, sign counts, layout medians and break positions. |
 | `groups.py` | **Group comparison.** Puts several sources of one work side by side (the three Vln 2 parts; the three scores) and visualises the results that differ most. |
 | `evaluation.py` | **Evaluation report.** Re-checks the results against the MEI, renders the scores with the harmonic analysis under each system (Verovio), and writes a step-by-step review report. |
-| `diagnostics.py` | **Feedback.** Collects warnings and notes of every step (missing header data, unencoded accidentals, unanalysable breaks, low-confidence harmony, extreme outliers), prints them and writes `diagnostics.csv`. |
+| `diagnostics.py` | **Feedback.** Collects warnings and notes of every step (missing header data, accidental scope and carried accidentals, unanalysable breaks, low-confidence harmony, extreme outliers), prints them and writes `diagnostics.csv`. |
 | `plots.py` | Shared figure style (validated colour palette) and PNG + SVG export. |
-| `config.py` | Folders, comparison pairs, companion scores and break-bearing staves. **Edit this file to register new sources.** |
+| `config.py` | Folders, comparison pairs, companion scores, break-bearing staves and accidental scopes. **Edit this file to register new sources.** |
 | `cli.py` | Command-line entry point: `layout`, `harmony`, `compare`, `all`, `evaluate`. |
 
 ### Libraries
@@ -63,6 +63,12 @@ layout-analyser compare            # pairs in config.COMPARE_PAIRS + groups in c
 layout-analyser layout --page-size 31x24                                  # all such files
 layout-analyser layout --page-size Beethoven_op35_1922Forberg=31x24      # one file
 
+# scope of written accidentals: per note or per measure (default: config.ACCIDENTAL_SCOPE,
+# otherwise inferred; per-note results and undated files are asked for before the analysis)
+layout-analyser harmony new.mei --accidentals new=measure                # one file
+layout-analyser all --accidentals note                                    # all files
+layout-analyser all --no-prompt     # never ask: the rule decides (per note only from 5 repetitions), reported as a warning
+
 # ad-hoc comparison (compared file, then reference)
 layout-analyser compare --pair A.mei B.mei
 
@@ -100,6 +106,8 @@ The per-file folders are git-ignored (regenerate them with `layout-analyser all`
 Configured comparisons:
 - Walsh part and Sherard part → Mutij part.
 - Walsh score and Sherard score → Mutij score.
+
+Accidental scopes (`config.ACCIDENTAL_SCOPE`): Mutij per note; Sherard, Walsh and Beethoven per measure.
 
 ## Troubleshooting
 

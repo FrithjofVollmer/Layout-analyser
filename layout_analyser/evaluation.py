@@ -323,7 +323,10 @@ def check_reading(docs: dict[str, MeiDocument]) -> pd.DataFrame:
             "page size": f"{d.dims_cm[0]:g} × {d.dims_cm[1]:g} cm" if d.dims_cm else "—",
             "notation": "white mensural" if d.mensural else "CMN",
             "layers ≠ meter": f"{off} / {len(sums)}",
-            "accidentals not encoded": sum(i["category"] == "accidental not encoded" for i in d.issues),
+            "accidental scope (basis)": f"{d.accidental_scope.scope} ({d.accidental_scope.basis})",
+            "rule": d.accidental_scope.inferred,
+            "repeated accidentals": d.accidental_scope.repeated,
+            "notes depending on scope": d.accidental_scope.affected,
             "status": "ok" if ok else "CHECK",
         })
     return pd.DataFrame(rows)
@@ -416,7 +419,7 @@ def diagnostics_overview(A: Path, names) -> tuple[pd.DataFrame, pd.DataFrame]:
                                         aggfunc="sum", fill_value=0))
     counts.columns = [f"{lv}: {cat}" for lv, cat in counts.columns]
     counts = counts.reset_index()
-    warn = d[(d["level"] == "warning") & (d["category"] != "accidental not encoded")]
+    warn = d[d["level"] == "warning"]
     return counts, warn[["file", "stage", "category", "location", "message"]]
 
 
@@ -520,8 +523,11 @@ the MEI and the CSV results; paragraphs headed <i>Review</i> are the reviewer's 
 
 <h2 id="s1">1 · Reading the MEI</h2>
 <p><b>Check.</b> Every <code>&lt;note&gt;</code>, rest and break of the MEI must be present in the reader's model.
-Layer durations are recomputed in eighth notes and compared with the time signature. <i>Accidentals not encoded</i>: notes
-that would need a carried accidental but encode neither <code>@accid</code> nor <code>@accid.ges</code> (pitches are read per note).</p>
+Layer durations are recomputed in eighth notes and compared with the time signature. <i>Accidental scope</i>: whether a
+written accidental applies to its own note only or to the rest of the measure, with the basis of that setting; <i>rule</i> is the
+scope the automatic rule gives (source date, repeated accidentals); <i>repeated accidentals</i>: written accidentals that repeat
+an earlier one of the same staff, step and octave in the measure; <i>notes depending on scope</i>: notes after a written
+accidental that encode neither <code>@accid</code> nor <code>@accid.ges</code>. <code>@accid.ges</code> always takes precedence.</p>
 {table(ctx['reading'])}
 <p><b>Review.</b> All notes and rests of the main text are read. The only exception is by design: the 88 notes and 6 rests
 in Beethoven's four <code>&lt;ossia&gt;</code> staves (mm. 8, 12, 31) are alternative readings. They are not part of the
@@ -531,15 +537,17 @@ without a measure between them count as one page break, and breaks before the fi
 time signature are encoding features, not reading errors: upbeats and split repeat bars (<code>@metcon="false"</code>, Beethoven), and
 multi-measure rests followed by notes in the same bar (Corelli parts). Mensural durations of the Mutij print
 (<code>@num/@numbase</code>, <code>&lt;dot form="aug"&gt;</code>) add up to the bar lengths of the modern-equivalent meters.
-Accidentals: the Corelli encodings give every carried accidental as <code>@accid.ges</code>, so reading per note changes nothing
-there. The Beethoven encoding relies on the measure-wide validity of 113 written accidentals (110 naturals, 3 sharps) without
-<code>@accid.ges</code>; read per note, these notes follow the key signature (E♭ major), e.g. E♭ instead of E. They are listed in
-<code>diagnostics.csv</code> and affect the Beethoven harmony at these notes.</p>
+Accidentals: the scopes are set in <code>config.ACCIDENTAL_SCOPE</code> (Mutij per note; Sherard, Walsh and Beethoven per
+measure). The Corelli encodings give every carried accidental as <code>@accid.ges</code>, so no Corelli pitch depends on the
+scope; that the automatic rule would read Sherard and the Walsh score per note (3–4 repeated accidentals, mm. 8, 52, 54, 182) is therefore
+without consequence. The Beethoven encoding relies on the measure-wide validity of 113 written accidentals (110 naturals, 3 sharps)
+without <code>@accid.ges</code>; read per measure, these notes take the earlier accidental (e.g. E instead of E♭). They are listed
+as <i>accidental carried</i> in <code>diagnostics.csv</code>.</p>
 <h3 id="diag">Check: feedback on missing data, encoding gaps and outliers</h3>
 <p>Findings of all stages per file and category (<code>examples/analyses/diagnostics_summary.csv</code>). Warnings mean that a
 result is missing, partial or doubtful; <i>info</i> marks an applied assumption. Extreme outliers: robust z &gt; 3.5 (median/MAD).</p>
 {table(ctx['diag'][0])}
-<details><summary>All warnings except the 113 Beethoven accidentals ({len(ctx['diag'][1])})</summary>{table(ctx['diag'][1])}</details>
+<details><summary>All warnings ({len(ctx['diag'][1])})</summary>{table(ctx['diag'][1])}</details>
 <p><b>Review.</b> The missing page sizes (Beethoven, Sherard: TODO in the header) leave the cm-based ratios empty. The extreme
 outliers are mostly legitimate: the grace-note cadenza after m. 12 in Beethoven (88 noteheads on one line, system 20 without a
 measure start), the dense variation pages 13 ff., and partial lines at the ends of movements. <b>Overfull measures</b> in the
@@ -588,8 +596,8 @@ label placement. Before this review, the figures had been assigned to the wrong 
 <p>Rate at break barlines vs. rate at other barlines (Fisher's exact p).</p>{table(ctx['correlation'])}
 <p><b>Review.</b> No file shows a significant association between breaks and harmonic events (all p &gt; 0.05).
 In Mutij and Sherard, breaks follow a half cadence, or split a V–I progression, about twice as often as other barlines.
-Walsh shows the opposite. With 13–21 internal breaks per Corelli file, the tests have little power. Beethoven (109 breaks) shows no
-difference at all. Pooling
+Walsh shows the opposite. With 13–21 internal breaks per Corelli file, the tests have little power. Beethoven (109 breaks) shows only
+small differences (all p ≥ 0.33). Pooling
 the sources, or using phrase ends from a dedicated analysis, would be needed for firm conclusions.</p>
 {harmony_figs}
 <h3 id="scores">Annotated scores (Verovio)</h3>

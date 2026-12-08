@@ -1,4 +1,4 @@
-"""Project defaults: folders, comparison pairs and companion scores.
+"""Project defaults: folders, comparison pairs, companion scores and accidental scopes.
 
 Edit this file to register new sources. Names are MEI file stems
 (file names without '.mei').
@@ -16,6 +16,7 @@ WALSH_PART = "Corelli_op1_no2_1735_Walsh_Vln2"
 WALSH_SCORE = "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2"
 SHERARD_PART = "Corelli_op1_no2_1700_Sherard_Vln2"
 SHERARD_SCORE = "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2"
+BEETHOVEN = "Beethoven_op35_1922Forberg"
 
 # "Urtext" correlation: compared file -> reference file
 COMPARE_PAIRS = {
@@ -47,3 +48,16 @@ GROUPS = {
 # Sign categories left out of group comparisons because their encoding is
 # incomplete (bass figures: only m. 1 of the Mutij score is encoded so far).
 GROUP_EXCLUDE_SIGNS = {"figures"}
+
+# Scope of written accidentals per file: 'note' (the accidental applies to
+# its own note only) or 'measure' (also to later notes of the same staff,
+# step and octave up to the barline). @accid.ges always takes precedence.
+# Files not listed are decided by mei.infer_scope (source date, repeated
+# accidentals); an inferred 'note' must be confirmed, undated sources are asked for.
+# CLI --accidentals overrides these entries.
+ACCIDENTAL_SCOPE = {
+    MUTIJ_PART: "note", MUTIJ_SCORE: "note",
+    SHERARD_PART: "measure", SHERARD_SCORE: "measure",
+    WALSH_PART: "measure", WALSH_SCORE: "measure",
+    BEETHOVEN: "measure",
+}

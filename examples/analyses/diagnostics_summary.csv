@@ -1,118 +1,119 @@
 file,stage,level,category,location,message,value,reference,xml_id
 Beethoven_op35_1922Forberg,reading,warning,missing data,meiHead,No usable page size (no <dimensions> in header). cm-based ratios stay empty; give one with --page-size HxW.,,,
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 15, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nwto9uh
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 6, staff 1",E6: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1oryufw
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 6, staff 1",E6: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nzs3a3q
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 7, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1w5xy14
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 13, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1mb9ohu
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 13, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1sordh3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 13, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nx5kovu
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 14, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n13m0ali
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 14, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n15vjrh2
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 14, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1vzky9i
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 5, staff 1",E3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1qsh8ej
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",F4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as natural,,,n18syrpb
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 1, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n6nffp2
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 1, staff 2",B2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n12llbc5
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 5, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ngp1nck
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 6, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,noapo1n
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 9, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ni34kgc
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 10, staff 2",E3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1tegfw5
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 11, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nk572io
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 13, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1m84jqe
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 17, staff 2",E3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n62bbvt
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 18, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n65za1o
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 19, staff 2",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1li4cnr
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 21, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n9swsnc
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 8, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nes0qah
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 5, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n44css6
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 7, staff 1",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ngi8dzl
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 5, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1660hfi
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 7, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1yzrfpb
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 7, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n16yaaue
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 2, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1rysvo3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 10, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nazd3y5
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 10, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nfto3mo
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 11, staff 1",B5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nrj13q1
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 11, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1kbyv98
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 11, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nzx8qrb
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n57idwk
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nv0qo2y
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n35aedc
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nyz9zm4
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 12, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1ingpjp
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 14, staff 1",B5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1h1mncj
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 15, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n81hpoi
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. #393, staff 1",B2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1gvo1jy
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. #393, staff 1",E3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n11w7bz7
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 16, staff 2",A1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nf9v2iq
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 16, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1cqienn
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 16, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nk2nghm
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 16, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nsojuk3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 18, staff 2",A1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ni2w4a9
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 18, staff 2",A1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1kxdwbu
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 24, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1tpbuz0
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 26, staff 2",A1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,neoisif
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 26, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1t8d8yf
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 26, staff 2",A2: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nclb9au
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 33, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nvj88hr
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 33, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n5tqs8t
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 33, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1dhooc3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 35, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1pszoep
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 35, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ns4nxd5
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 36, staff 1",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1ud18sa
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 36, staff 1",F4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as natural,,,nf9nvx6
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 37, staff 1",B4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nhnvzxy
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 37, staff 1",B4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n11f2szi
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 37, staff 1",B4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1qm4ox5
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 37, staff 1",F4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as natural,,,nx5kkep
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nbqcmfw
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n5elqsd
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n16390gf
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1u0gib1
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n13dd84j
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1cb500c
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1nl0jcp
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1oah1ur
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nybkdvm
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n10fvj3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1iuoz20
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nrbdo2i
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n85w3k1
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n8zocrd
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nxo22t3
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n5whm74
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n14knwc4
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nt0rryw
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,narssdc
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1oemw6h
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nfllyd2
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 2",B1: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1ut5mxk
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 33, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nolxxoo
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 36, staff 2",A3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,ngzam6w
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 50, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1nud1yw
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 55, staff 2",A3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nfjtufz
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 56, staff 2",A3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nv7qoz7
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 62, staff 1",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1xm019t
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 62, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nglr4ei
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 94, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nmsa3sb
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 98, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n12vdsbg
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 98, staff 2",B3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1ncgpm1
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 115, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1ttyzod
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 34, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1i9nj51
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 38, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nwzzmtb
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1lwh07t
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 39, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1w4i428
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 40, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1yrud4
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 41, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n18hrfrj
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 43, staff 1",E5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n4nt8s1
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 43, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1cjvtdg
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 47, staff 1",A5: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nwkrm3g
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 47, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,n1kqltie
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 48, staff 1",A4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,npxe2iz
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 49, staff 2",E4: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nbs07dk
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 59, staff 2",E3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nys92zj
-Beethoven_op35_1922Forberg,reading,warning,accidental not encoded,"m. 60, staff 2",A3: written accidental earlier in the measure is not encoded here (@accid.ges missing); read as key signature,,,nuzr6mn
+Beethoven_op35_1922Forberg,reading,info,accidental scope,,Written accidentals valid per measure (config.ACCIDENTAL_SCOPE). 113 note(s) depend on the scope; @accid.ges takes precedence.,,,
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 15, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nwto9uh
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 6, staff 1",E6: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1oryufw
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 6, staff 1",E6: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nzs3a3q
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 7, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1w5xy14
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 13, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1mb9ohu
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 13, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1sordh3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 13, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nx5kovu
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 14, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n13m0ali
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 14, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n15vjrh2
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 14, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1vzky9i
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 5, staff 1",E3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1qsh8ej
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",F4: no @accid/@accid.ges; the written sharp earlier in the measure applies,,,n18syrpb
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 1, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n6nffp2
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 1, staff 2",B2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n12llbc5
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 5, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ngp1nck
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 6, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,noapo1n
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 9, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ni34kgc
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 10, staff 2",E3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1tegfw5
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 11, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nk572io
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 13, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1m84jqe
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 17, staff 2",E3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n62bbvt
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 18, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n65za1o
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 19, staff 2",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1li4cnr
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 21, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n9swsnc
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 8, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nes0qah
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 5, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n44css6
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 7, staff 1",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ngi8dzl
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 5, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1660hfi
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 7, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1yzrfpb
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 7, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n16yaaue
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 2, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1rysvo3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 10, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nazd3y5
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 10, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nfto3mo
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 11, staff 1",B5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nrj13q1
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 11, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1kbyv98
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 11, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nzx8qrb
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n57idwk
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nv0qo2y
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n35aedc
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nyz9zm4
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 12, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1ingpjp
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 14, staff 1",B5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1h1mncj
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 15, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n81hpoi
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. #393, staff 1",B2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1gvo1jy
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. #393, staff 1",E3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n11w7bz7
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 16, staff 2",A1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nf9v2iq
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 16, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1cqienn
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 16, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nk2nghm
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 16, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nsojuk3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 18, staff 2",A1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ni2w4a9
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 18, staff 2",A1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1kxdwbu
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 24, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1tpbuz0
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 26, staff 2",A1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,neoisif
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 26, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1t8d8yf
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 26, staff 2",A2: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nclb9au
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 33, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nvj88hr
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 33, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n5tqs8t
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 33, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1dhooc3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 35, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1pszoep
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 35, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ns4nxd5
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 36, staff 1",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1ud18sa
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 36, staff 1",F4: no @accid/@accid.ges; the written sharp earlier in the measure applies,,,nf9nvx6
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 37, staff 1",B4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nhnvzxy
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 37, staff 1",B4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n11f2szi
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 37, staff 1",B4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1qm4ox5
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 37, staff 1",F4: no @accid/@accid.ges; the written sharp earlier in the measure applies,,,nx5kkep
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nbqcmfw
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n5elqsd
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n16390gf
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1u0gib1
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n13dd84j
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1cb500c
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1nl0jcp
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1oah1ur
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nybkdvm
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n10fvj3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1iuoz20
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nrbdo2i
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n85w3k1
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n8zocrd
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nxo22t3
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n5whm74
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n14knwc4
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nt0rryw
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,narssdc
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1oemw6h
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nfllyd2
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 2",B1: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1ut5mxk
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 33, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nolxxoo
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 36, staff 2",A3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,ngzam6w
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 50, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1nud1yw
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 55, staff 2",A3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nfjtufz
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 56, staff 2",A3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nv7qoz7
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 62, staff 1",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1xm019t
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 62, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nglr4ei
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 94, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nmsa3sb
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 98, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n12vdsbg
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 98, staff 2",B3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1ncgpm1
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 115, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1ttyzod
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 34, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1i9nj51
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 38, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nwzzmtb
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1lwh07t
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 39, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1w4i428
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 40, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1yrud4
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 41, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n18hrfrj
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 43, staff 1",E5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n4nt8s1
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 43, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1cjvtdg
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 47, staff 1",A5: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nwkrm3g
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 47, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,n1kqltie
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 48, staff 1",A4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,npxe2iz
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 49, staff 2",E4: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nbs07dk
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 59, staff 2",E3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nys92zj
+Beethoven_op35_1922Forberg,reading,info,accidental carried,"m. 60, staff 2",A3: no @accid/@accid.ges; the written natural earlier in the measure applies,,,nuzr6mn
 Beethoven_op35_1922Forberg,layout,warning,missing data,"system 20, page 5",System without a measure start (e.g. a cadenza after a mid-measure <sb>); per-measure ratios are empty.,,,
 Beethoven_op35_1922Forberg,layout,warning,extreme outlier,"line 39 (system 20, staff 1), page 5",noteheads per line = 88 vs. file median 33 (robust z = 4.1); check the encoding or a partial page/line,88.0,33.0,
 Beethoven_op35_1922Forberg,layout,warning,extreme outlier,"line 138 (system 70, staff 1), page 13",noteheads per measure = 38 vs. file median 6.81667 (robust z = 8.0); check the encoding or a partial page/line,38.0,6.816666666666666,
@@ -146,11 +147,13 @@ Corelli_op1_no2_1681_Mutij_Vln2,reading,info,assumption,,White mensural notation
 Corelli_op1_no2_1681_Mutij_Vln2,reading,warning,overfull measure,m. 84,"Measure lasts 18 eighths, the meter allows 12 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",18.0,12.0,
 Corelli_op1_no2_1681_Mutij_Vln2,reading,warning,overfull measure,m. 104,"Measure lasts 24 eighths, the meter allows 18 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",24.0,18.0,
 Corelli_op1_no2_1681_Mutij_Vln2,reading,warning,overfull measure,m. 127,"Measure lasts 24 eighths, the meter allows 18 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",24.0,18.0,
+Corelli_op1_no2_1681_Mutij_Vln2,reading,info,accidental scope,,Written accidentals valid per note (config.ACCIDENTAL_SCOPE). 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1681_Mutij_Vln2,layout,warning,extreme outlier,"line 13 (system 13, staff 1), page 2",noteheads per line = 5 vs. file median 20 (robust z = -4.0); check the encoding or a partial page/line,5.0,20.0,
 Corelli_op1_no2_1681_Mutij_Vln2,layout,info,few cases,,Only 3 page(s): per-page medians include partial first/last pages.,,,
 Corelli_op1_no2_1681_Mutij_Vln2,harmony,warning,missing data,after m. 106,sb not analysed: measure not found in harmonic context.,,,y1rxk6n0
 Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,reading,info,assumption,,White mensural notation without meter: @tstamp is read in minimae.,,,
 Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,reading,info,partial encoding,,Bass figures are encoded in only 1 of 146 measures; figure-based results cover these measures only.,,,
+Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,reading,info,accidental scope,,Written accidentals valid per note (config.ACCIDENTAL_SCOPE). 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 18 (system 6, staff 3), page 1",noteheads per line = 44 vs. file median 19.5 (robust z = 5.5); check the encoding or a partial page/line,44.0,19.5,
 Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 21 (system 7, staff 3), page 1",noteheads per line = 40 vs. file median 19.5 (robust z = 4.6); check the encoding or a partial page/line,40.0,19.5,
 Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 42 (system 14, staff 3), page 2",noteheads per line = 1 vs. file median 19.5 (robust z = -4.2); check the encoding or a partial page/line,1.0,19.5,
@@ -166,9 +169,11 @@ Corelli_op1_no2_1700_Sherard_Vln2,reading,warning,overfull measure,m. 163,"Measu
 Corelli_op1_no2_1700_Sherard_Vln2,reading,warning,overfull measure,m. 165,"Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",9.0,3.0,
 Corelli_op1_no2_1700_Sherard_Vln2,reading,warning,overfull measure,m. 170,"Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",15.0,9.0,
 Corelli_op1_no2_1700_Sherard_Vln2,reading,warning,overfull measure,m. 189,"Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",9.0,3.0,
+Corelli_op1_no2_1700_Sherard_Vln2,reading,info,accidental scope,,Written accidentals valid per measure (config.ACCIDENTAL_SCOPE); the automatic rule gives 'note'. 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1700_Sherard_Vln2,layout,warning,extreme outlier,"line 3 (system 3, staff 1), page 1",noteheads per measure = 6 vs. file median 2.10556 (robust z = 5.2); check the encoding or a partial page/line,6.0,2.1055555555555556,
 Corelli_op1_no2_1700_Sherard_Vln2,layout,info,few cases,,Only 2 page(s): per-page medians include partial first/last pages.,,,
 Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2,reading,warning,missing data,meiHead,"No usable page size (header <dimensions> not numeric: '[TODO: height × width in cm, to be measured at the Bodleian]'). cm-based ratios stay empty; give one with --page-size HxW.",,,
+Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2,reading,info,accidental scope,,Written accidentals valid per measure (config.ACCIDENTAL_SCOPE); the automatic rule gives 'note'. 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 4 (system 2, staff 1), page 1",noteheads per measure = 5.16667 vs. file median 2.11111 (robust z = 3.5); check the encoding or a partial page/line,5.166666666666667,2.111111111111111,
 Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 8 (system 3, staff 2), page 1",noteheads per measure = 6 vs. file median 2.11111 (robust z = 4.5); check the encoding or a partial page/line,6.0,2.111111111111111,
 Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2,layout,warning,extreme outlier,"line 21 (system 7, staff 3), page 1",noteheads per measure = 5.42857 vs. file median 2.11111 (robust z = 3.8); check the encoding or a partial page/line,5.428571428571429,2.111111111111111,
@@ -184,5 +189,7 @@ Corelli_op1_no2_1735_Walsh_Vln2,reading,warning,overfull measure,m. 163,"Measure
 Corelli_op1_no2_1735_Walsh_Vln2,reading,warning,overfull measure,m. 165,"Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",9.0,3.0,
 Corelli_op1_no2_1735_Walsh_Vln2,reading,warning,overfull measure,m. 170,"Measure lasts 15 eighths, the meter allows 9 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",15.0,9.0,
 Corelli_op1_no2_1735_Walsh_Vln2,reading,warning,overfull measure,m. 189,"Measure lasts 9 eighths, the meter allows 3 (e.g. mRest/multiRest and notes in one <measure>); its system duration is too long.",9.0,3.0,
+Corelli_op1_no2_1735_Walsh_Vln2,reading,info,accidental scope,,Written accidentals valid per measure (config.ACCIDENTAL_SCOPE). 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1735_Walsh_Vln2,layout,info,few cases,,Only 1 page(s): per-page medians include partial first/last pages.,,,
+Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2,reading,info,accidental scope,,Written accidentals valid per measure (config.ACCIDENTAL_SCOPE); the automatic rule gives 'note'. 0 note(s) depend on the scope; @accid.ges takes precedence.,,,
 Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2,layout,info,few cases,,Only 1 page(s): per-page medians include partial first/last pages.,,,

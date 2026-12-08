@@ -4,6 +4,7 @@ Examples:
     python -m layout_analyser all
     python -m layout_analyser layout examples/MEI/Beethoven_op35_1922Forberg.mei --page-size 31x24
     python -m layout_analyser compare --pair A.mei B.mei
+    python -m layout_analyser harmony new.mei --accidentals new=note
     python -m layout_analyser evaluate      # report in examples/evaluation (after 'all')
 """
 from __future__ import annotations
@@ -34,12 +35,61 @@ def parse_page_sizes(values: list[str]) -> tuple[tuple | None, dict[str, tuple]]
     return default, per_file
 
 
-class Loader:
-    """Loads MEI files once and applies page-size overrides."""
+def parse_scopes(values: list[str]) -> tuple[str | None, dict[str, str]]:
+    """'note|measure' applies to every file; 'STEM=note|measure' to one file."""
+    default, per_file = None, {}
+    for v in values or []:
+        stem, _, scope = v.rpartition("=")
+        if scope not in mei.SCOPES:
+            sys.exit(f"--accidentals: cannot parse '{v}' (use note, measure or STEM=note|measure)")
+        if stem:
+            per_file[stem] = scope
+        else:
+            default = scope
+    return default, per_file
 
-    def __init__(self, mei_dir: Path, sizes):
+
+def ask_scope(name: str, d: mei.AccidentalScope) -> str:
+    """Ask for (or to confirm) the accidental scope of a file before the analysis."""
+    if d.reason == "threshold":
+        found = (f"{name}: {d.basis}. This suggests that written accidentals apply to their own note only "
+                 "(per note); please confirm.")
+    else:
+        found = f"{name}: {d.basis}; the source date is needed to choose the scope."
+    why = (f"Why it matters: after a written accidental, a later note of the same step and octave in the measure "
+           f"without its own accidental is read from the key signature (note) or with that accidental (measure). "
+           f"In this file {d.affected} note(s) are affected, and with them the chord labels, the local key and the "
+           f"comparison of the musical text. Repeated accidentals can also be courtesy accidentals of a "
+           f"measure-scope source. @accid.ges always takes precedence.")
+    hint = f"Set it with --accidentals {name}=note|measure or in config.ACCIDENTAL_SCOPE."
+    print(f"\nAccidental scope needs your decision.\n{found}\n{why}\n"
+          "  note    = a written accidental applies to its own note only\n"
+          "  measure = it also applies to later notes of the same staff, step and octave up to the barline\n"
+          f"{hint}")
+    while True:
+        a = input(f"Scope for {name} [note/measure] (Enter = {d.inferred}): ").strip().lower() or d.inferred
+        if a in mei.SCOPES:
+            return a
+
+
+class Loader:
+    """Loads MEI files once and applies page-size and accidental-scope settings."""
+
+    def __init__(self, mei_dir: Path, sizes, scopes=(None, {}), prompt: bool = True):
         self.mei_dir, self.cache = mei_dir, {}
+        self.prompt = prompt          # False: the rule decides doubtful scopes (reported as warnings)
         self.default_size, self.per_file = sizes
+        self.default_scope, self.scopes = scopes
+
+    def scope(self, name: str) -> tuple[str | None, str]:
+        """Scope fixed by CLI or config (precedence in that order), with its basis."""
+        if name in self.scopes:
+            return self.scopes[name], "CLI --accidentals (file)"
+        if self.default_scope:
+            return self.default_scope, "CLI --accidentals"
+        if name in config.ACCIDENTAL_SCOPE:
+            return config.ACCIDENTAL_SCOPE[name], "config.ACCIDENTAL_SCOPE"
+        return None, ""
 
     def path(self, name_or_path: str) -> Path:
         p = Path(name_or_path)
@@ -50,7 +100,7 @@ class Loader:
     def __call__(self, name_or_path: str) -> mei.MeiDocument:
         p = self.path(name_or_path).resolve()
         if p not in self.cache:
-            doc = mei.load(p)
+            doc = mei.load(p, *self.scope(p.stem), ask=ask_scope, unattended=not self.prompt)
             if doc.name in self.per_file:
                 doc.dims_cm, doc.dims_note = self.per_file[doc.name], "CLI --page-size (file)"
             elif doc.dims_cm is None and self.default_size:
@@ -70,13 +120,29 @@ def main(argv=None):
     ap.add_argument("--eval-dir", type=Path, default=config.EVAL_DIR)
     ap.add_argument("--page-size", action="append", metavar="[STEM=]HxW",
                     help="page size in cm for files without header dimensions; repeatable")
+    ap.add_argument("--accidentals", action="append", metavar="[STEM=]note|measure",
+                    help="scope of written accidentals (overrides config.ACCIDENTAL_SCOPE); repeatable")
+    ap.add_argument("--no-prompt", action="store_true",
+                    help="never ask for the accidental scope; the rule decides (note scope only from "
+                         f"{mei.MIN_REPEATS_UNCONFIRMED} repeated accidentals) and the result is a warning. "
+                         "Implied when the run is not interactive.")
     ap.add_argument("--pair", nargs=2, action="append", metavar=("COMPARED", "REFERENCE"),
                     help="ad-hoc comparison pair (overrides config.COMPARE_PAIRS)")
     args = ap.parse_args(argv)
 
-    load = Loader(args.mei_dir, parse_page_sizes(args.page_size))
+    load = Loader(args.mei_dir, parse_page_sizes(args.page_size), parse_scopes(args.accidentals),
+                  prompt=sys.stdin.isatty() and not args.no_prompt)
     files = [load.path(f) for f in args.files] or sorted(args.mei_dir.glob("*.mei"))
     stems = [f.stem for f in files]
+
+    # read every file first, so that doubtful accidental scopes are asked before any analysis
+    needed = [str(f) for f in files]
+    needed += [config.COMPANION_SCORES[s] for s in stems if s in config.COMPANION_SCORES]
+    needed += [x for p in args.pair or [] for x in p]
+    needed += [x for c, r in config.COMPARE_PAIRS.items() if c in stems for x in (c, r)]
+    for name in needed:
+        if load.path(name).exists():
+            load(name)
 
     if args.command in ("layout", "all"):
         for f in files:

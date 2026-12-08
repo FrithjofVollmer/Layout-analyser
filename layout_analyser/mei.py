@@ -8,6 +8,12 @@ notational signs. All durations are expressed in eighth notes (an eighth
 
 Terminology: a *line* is one staff between two breaks; a *system* is the
 set of staves (lines) printed together between two breaks.
+
+Accidentals are read with a per-file *scope*: 'note' (a written accidental
+applies to its own note only) or 'measure' (it also applies to later notes
+of the same staff, step and octave up to the barline). @accid.ges always
+takes precedence. The scope is set by the caller (config, CLI) or inferred
+by ``infer_scope`` from the source date and the encoding.
 """
 from __future__ import annotations
 
@@ -44,6 +50,12 @@ ACCID_ALTER = {"s": 1, "f": -1, "ss": 2, "x": 2, "ff": -2, "n": 0,
 PITCH_CLASS = {"c": 0, "d": 2, "e": 4, "f": 5, "g": 7, "a": 9, "b": 11}
 SHARP_ORDER = "fcgdaeb"
 FLAT_ORDER = "beadgcf"
+
+# Accidental scope (see module docstring and infer_scope).
+SCOPES = ("note", "measure")
+MODERN_YEAR = 1800    # sources dated 1800 or later: measure scope
+MIN_REPEATS = 3       # repeated accidentals needed for note scope (fewer: possibly courtesy accidentals)
+MIN_REPEATS_UNCONFIRMED = 5   # the same, when note scope cannot be confirmed (runs without prompt)
 
 # Elements counted as notational signs, by category (see README).
 SIGN_CATEGORIES = {
@@ -156,6 +168,28 @@ class Figure:
 
 
 @dataclass
+class AccidentalScope:
+    """Scope of written accidentals in one file and the evidence behind it."""
+    scope: str | None        # 'note' | 'measure'; None while undecided
+    basis: str               # why this scope applies
+    year: int | None         # earliest source date in the header
+    repeated: int            # written accidentals repeating an earlier one (same staff, step, octave, measure)
+    affected: int            # notes whose pitch depends on the scope
+    inferred: str            # scope the automatic rule gives
+    doubtful: bool = False   # to be confirmed or decided before the analysis
+    reason: str = ""         # why it is asked: 'threshold' (note scope inferred) | 'undated'
+    unconfirmed: bool = False  # set by the rule without the confirmation it needs (run without prompt)
+
+
+class ScopeUndecided(Exception):
+    """Raised by load() when the scope must be asked for and no one can be asked."""
+
+    def __init__(self, name: str, decision: AccidentalScope):
+        super().__init__(f"{name}: accidental scope undecided ({decision.basis})")
+        self.name, self.decision = name, decision
+
+
+@dataclass
 class MeiDocument:
     path: Path
     title: str
@@ -171,6 +205,7 @@ class MeiDocument:
     tie_starts: set[str] = field(default_factory=set)
     mensural: bool = False        # any staffDef with @notationtype="mensural*"
     issues: list[dict] = field(default_factory=list)   # reader findings (diagnostics)
+    accidental_scope: AccidentalScope | None = None
 
     @property
     def name(self) -> str:
@@ -202,6 +237,48 @@ def read_dimensions(root) -> tuple[tuple[float, float] | None, str]:
         return None, f"header <dimensions> not numeric: '{text[:60]}'"
 
 
+def source_year(root) -> int | None:
+    """Earliest year in a @isodate, @notbefore or @notafter of the header.
+
+    Dates of the encoding (encodingDesc, revisionDesc, appInfo) are skipped;
+    composite files (e.g. a part with a later score) yield the oldest source.
+    """
+    head = root.find(f"{{{MEI_NS}}}meiHead")
+    if head is None:
+        return None
+    skip = {"encodingDesc", "revisionDesc", "appInfo"}
+    years = []
+    for d in head.iter(f"{{{MEI_NS}}}date"):
+        if any(local(a) in skip for a in d.iterancestors()):
+            continue
+        for att in ("isodate", "notbefore", "notafter"):
+            m = re.match(r"\s*(\d{4})", d.get(att) or "")
+            if m:
+                years.append(int(m.group(1)))
+    return min(years, default=None)
+
+
+def infer_scope(year: int | None, repeated: int, affected: int,
+                threshold: int = MIN_REPEATS) -> AccidentalScope:
+    """Automatic rule for the accidental scope.
+
+    Sources from MODERN_YEAR on: measure. Older or undated sources: note if
+    at least ``threshold`` written accidentals repeat an earlier one within a
+    measure (redundant under measure scope), otherwise measure (fewer
+    repetitions may be courtesy accidentals). Note scope inferred from the
+    threshold is always asked to be confirmed; for undated sources the scope
+    is asked for if a pitch depends on it.
+    """
+    when = f"source dated {year}" if year is not None else "no source date in the header"
+    if year is not None and year >= MODERN_YEAR:
+        return AccidentalScope("measure", f"{when} (≥ {MODERN_YEAR})", year, repeated, affected, "measure")
+    scope = "note" if repeated >= threshold else "measure"
+    basis = f"{when}, {repeated} repeated accidental(s) in a measure ({'≥' if scope == 'note' else '<'} {threshold})"
+    reason = "threshold" if scope == "note" else "undated" if year is None and affected > 0 else ""
+    return AccidentalScope(scope, basis, year, repeated, affected, scope,
+                           doubtful=bool(reason), reason=reason)
+
+
 def parse_keysig(sig: str | None) -> dict[str, int]:
     """'3f' -> {'b': -1, 'e': -1, 'a': -1}; '0' or None -> {}."""
     if not sig or sig in ("0", "mixed"):
@@ -220,8 +297,11 @@ def parse_keysig(sig: str | None) -> dict[str, int]:
 class _Reader:
     """Single document-order pass over <music>."""
 
-    def __init__(self, root):
+    def __init__(self, root, scope: str = "note"):
         self.root = root
+        self.scope = scope
+        self.repeated = 0                         # see AccidentalScope
+        self.scope_notes: list[dict] = []         # notes whose pitch depends on the scope
         self.measures: list[Measure] = []
         self.events: list[Event] = []
         self.breaks: list[Break] = []
@@ -507,14 +587,13 @@ class _Reader:
         return base * factor
 
     def _pitch(self, n, sn, state) -> Pitch | None:
-        """Pitch as encoded on this note.
+        """Pitch of this note under the reader's accidental scope.
 
         Precedence: tie continuation (the encoded tie fixes the pitch of its
-        start), @accid.ges, written @accid, key signature. Accidentals are
-        *not* carried through the measure: the encodings give carried
-        accidentals as @accid.ges. Notes where a written accidental earlier in
-        the measure (same staff, step and octave) is neither repeated nor
-        encoded as @accid.ges are reported in ``issues``.
+        start), @accid.ges, written @accid, then (measure scope only) an
+        earlier written accidental of the same staff, step and octave in the
+        measure, then the key signature. Notes whose pitch depends on the
+        scope are collected in ``scope_notes``.
         """
         pname, octv = n.get("pname"), n.get("oct")
         if not pname or octv is None:
@@ -535,15 +614,16 @@ class _Reader:
             alter = ACCID_ALTER[gestural]
         elif written in ACCID_ALTER:
             alter = ACCID_ALTER[written]
+            if not tie_cont and state.get(key) == alter:
+                self.repeated += 1      # redundant under measure scope
         else:
             alter = sig_alter
             if key in state and state[key] != sig_alter:
-                # earlier written accidental not repeated and not encoded as @accid.ges
-                self.issues.append(dict(
-                    level="warning", category="accidental not encoded",
-                    location=f"m. {self._cur_n}, staff {sn}", xml_id=xid or "",
-                    message=f"{pname.upper()}{octv}: written accidental earlier in the measure is "
-                            f"not encoded here (@accid.ges missing); read as {'natural' if sig_alter == 0 else 'key signature'}"))
+                # earlier written accidental, neither repeated nor given as @accid.ges
+                self.scope_notes.append(dict(pname=pname, octave=octv, carried=state[key],
+                                             sig=sig_alter, staff=sn, n=self._cur_n, xml_id=xid or ""))
+                if self.scope == "measure":
+                    alter = state[key]
         if written in ACCID_ALTER:
             state[key] = ACCID_ALTER[written]
         p = Pitch(pname, octv, alter, written is not None, tie_cont, xid)
@@ -609,16 +689,67 @@ def measure_key(doc: MeiDocument) -> list[tuple]:
     return out
 
 
-def load(path: str | Path) -> MeiDocument:
-    """Parse an MEI file into a MeiDocument."""
+def _alter_name(a: int) -> str:
+    return {0: "natural", 1: "sharp", -1: "flat", 2: "double sharp", -2: "double flat"}.get(a, f"alter {a}")
+
+
+def _scope_issues(reader: _Reader, d: AccidentalScope) -> list[dict]:
+    """Diagnostics: the scope applied and every note that depends on it."""
+    other = "" if d.inferred == d.scope else f"; the automatic rule gives '{d.inferred}'"
+    out = [dict(level="warning" if d.unconfirmed else "info", category="accidental scope", location="", xml_id="",
+                message=f"Written accidentals valid per {d.scope} ({d.basis}){other}. "
+                        f"{d.affected} note(s) depend on the scope; @accid.ges takes precedence.")]
+    for s in reader.scope_notes:
+        name = f"{s['pname'].upper()}{s['octave']}"
+        if d.scope == "measure":
+            cat, msg = "accidental carried", (f"{name}: no @accid/@accid.ges; the written "
+                                              f"{_alter_name(s['carried'])} earlier in the measure applies")
+        else:
+            cat, msg = "accidental not carried", (f"{name}: no @accid/@accid.ges; the written "
+                                                  f"{_alter_name(s['carried'])} earlier in the measure does not "
+                                                  f"apply, read as {'natural' if s['sig'] == 0 else 'key signature'}")
+        out.append(dict(level="info", category=cat, location=f"m. {s['n']}, staff {s['staff']}",
+                        xml_id=s["xml_id"], message=msg))
+    return out
+
+
+def load(path: str | Path, scope: str | None = None, scope_basis: str = "set by the user",
+         ask=None, unattended: bool = False) -> MeiDocument:
+    """Parse an MEI file into a MeiDocument.
+
+    ``scope`` ('note' | 'measure') fixes the accidental scope; otherwise it is
+    inferred (``infer_scope``). If it must be confirmed or decided, ``ask(name, decision)``
+    must return the scope. With ``unattended`` the rule decides instead, with
+    the stricter threshold MIN_REPEATS_UNCONFIRMED, and the scope is reported
+    as a warning. Otherwise, without ``ask``, ScopeUndecided is raised.
+    """
     path = Path(path)
     root = etree.parse(str(path)).getroot()
     dims, note = read_dimensions(root)
     title_el = root.find(f".//{{{MEI_NS}}}meiHead//{{{MEI_NS}}}title")
     title = " ".join("".join(title_el.itertext()).split()) if title_el is not None else path.stem
-    reader = _Reader(root)
     music = root.find(f".//{{{MEI_NS}}}music")
+    reader = _Reader(root, "note")
     reader.walk(music if music is not None else root)
+    decision = infer_scope(source_year(root), reader.repeated, len(reader.scope_notes))
+    if scope is not None:
+        if scope not in SCOPES:
+            raise ValueError(f"accidental scope must be one of {SCOPES}, not '{scope}'")
+        decision.scope, decision.basis, decision.doubtful = scope, scope_basis, False
+    elif decision.doubtful and unattended:
+        decision = infer_scope(decision.year, decision.repeated, decision.affected, MIN_REPEATS_UNCONFIRMED)
+        decision.basis = f"set by the rule without confirmation (run without prompt): {decision.basis}"
+        decision.doubtful, decision.unconfirmed = False, True
+    elif decision.doubtful:
+        if ask is None:
+            raise ScopeUndecided(path.stem, decision)
+        decision.scope = ask(path.stem, decision)
+        how = "confirmed" if decision.scope == decision.inferred else "changed"
+        decision.basis, decision.doubtful = f"{how} at the prompt; rule: {decision.basis}", False
+    if decision.scope == "measure" and reader.scope_notes:
+        reader = _Reader(root, "measure")   # read again: carried accidentals change pitches and ties
+        reader.walk(music if music is not None else root)
+    reader.issues += _scope_issues(reader, decision)
     # label of the first page: one before the first numbered <pb>, else '1'
     labels = dict(reader.page_labels)
     if 0 not in labels:
@@ -630,4 +761,4 @@ def load(path: str | Path) -> MeiDocument:
                        reader.events, reader.breaks, reader.signs, reader.figures, labels,
                        set(reader.tie_end_to_start.values()),
                        any((sd.get("notationtype") or "").startswith("mensural")
-                           for sd in root.iter(f"{{{MEI_NS}}}staffDef")), reader.issues)
+                           for sd in root.iter(f"{{{MEI_NS}}}staffDef")), reader.issues, decision)

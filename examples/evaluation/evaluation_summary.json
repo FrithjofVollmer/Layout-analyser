@@ -10,7 +10,10 @@
    "page size": "\u2014",
    "notation": "CMN",
    "layers \u2260 meter": "139 / 1461",
-   "accidentals not encoded": 113,
+   "accidental scope (basis)": "measure (config.ACCIDENTAL_SCOPE)",
+   "rule": "measure",
+   "repeated accidentals": 4,
+   "notes depending on scope": 113,
    "status": "ok"
   },
   {
@@ -23,7 +26,10 @@
    "page size": "23.7 \u00d7 17.5 cm",
    "notation": "white mensural",
    "layers \u2260 meter": "13 / 145",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "note (config.ACCIDENTAL_SCOPE)",
+   "rule": "note",
+   "repeated accidentals": 6,
+   "notes depending on scope": 0,
    "status": "ok"
   },
   {
@@ -36,7 +42,10 @@
    "page size": "23.7 \u00d7 17.5 cm",
    "notation": "white mensural",
    "layers \u2260 meter": "24 / 438",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "note (config.ACCIDENTAL_SCOPE)",
+   "rule": "note",
+   "repeated accidentals": 8,
+   "notes depending on scope": 0,
    "status": "ok"
   },
   {
@@ -49,7 +58,10 @@
    "page size": "\u2014",
    "notation": "CMN",
    "layers \u2260 meter": "10 / 194",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "measure (config.ACCIDENTAL_SCOPE)",
+   "rule": "note",
+   "repeated accidentals": 3,
+   "notes depending on scope": 0,
    "status": "ok"
   },
   {
@@ -62,7 +74,10 @@
    "page size": "\u2014",
    "notation": "CMN",
    "layers \u2260 meter": "0 / 603",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "measure (config.ACCIDENTAL_SCOPE)",
+   "rule": "note",
+   "repeated accidentals": 4,
+   "notes depending on scope": 0,
    "status": "ok"
   },
   {
@@ -75,7 +90,10 @@
    "page size": "33 \u00d7 24 cm",
    "notation": "CMN",
    "layers \u2260 meter": "12 / 195",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "measure (config.ACCIDENTAL_SCOPE)",
+   "rule": "measure",
+   "repeated accidentals": 2,
+   "notes depending on scope": 0,
    "status": "ok"
   },
   {
@@ -88,7 +106,10 @@
    "page size": "33 \u00d7 24 cm",
    "notation": "CMN",
    "layers \u2260 meter": "6 / 606",
-   "accidentals not encoded": 0,
+   "accidental scope (basis)": "measure (config.ACCIDENTAL_SCOPE)",
+   "rule": "note",
+   "repeated accidentals": 3,
+   "notes depending on scope": 0,
    "status": "ok"
   }
  ],
@@ -129,12 +150,12 @@
    "file": "Beethoven_op35_1922Forberg",
    "context": "own",
    "beats": 1217,
-   "high %": 23.7,
-   "medium %": 34.8,
-   "low %": 17.1,
+   "high %": 23.9,
+   "medium %": 35.0,
+   "low %": 16.8,
    "none %": 24.3,
-   "key uncertain %": 18.1,
-   "measures >1 change %": 33.9,
+   "key uncertain %": 17.7,
+   "measures >1 change %": 33.4,
    "unanalysed breaks": 1
   },
   {
@@ -311,70 +332,77 @@
  "diagnostics": [
   {
    "file": "Beethoven_op35_1922Forberg",
+   "info: accidental carried": 113,
+   "info: accidental scope": 1,
    "info: assumption": 0,
    "info: few cases": 0,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 113,
    "warning: extreme outlier": 27,
    "warning: missing data": 3,
    "warning: overfull measure": 0
   },
   {
    "file": "Corelli_op1_no2_1681_Mutij_Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 1,
    "info: few cases": 1,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 1,
    "warning: missing data": 1,
    "warning: overfull measure": 3
   },
   {
    "file": "Corelli_op1_no2_1681_Mutij_score_w-system-breaks-Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 1,
    "info: few cases": 1,
    "info: partial encoding": 1,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 3,
    "warning: missing data": 0,
    "warning: overfull measure": 0
   },
   {
    "file": "Corelli_op1_no2_1700_Sherard_Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 0,
    "info: few cases": 1,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 1,
    "warning: missing data": 1,
    "warning: overfull measure": 10
   },
   {
    "file": "Corelli_op1_no2_1700_Sherard_Vln2_w-score-1735Walsh_w-system-breaks-Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 0,
    "info: few cases": 1,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 3,
    "warning: missing data": 1,
    "warning: overfull measure": 0
   },
   {
    "file": "Corelli_op1_no2_1735_Walsh_Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 1,
    "info: few cases": 1,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 0,
    "warning: missing data": 0,
    "warning: overfull measure": 10
   },
   {
    "file": "Corelli_op1_no2_1735_Walsh_score_w-system-breaks-Vln2",
+   "info: accidental carried": 0,
+   "info: accidental scope": 1,
    "info: assumption": 0,
    "info: few cases": 1,
    "info: partial encoding": 0,
-   "warning: accidental not encoded": 0,
    "warning: extreme outlier": 0,
    "warning: missing data": 0,
    "warning: overfull measure": 0
